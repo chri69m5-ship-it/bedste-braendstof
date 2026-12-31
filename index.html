@@ -5,6 +5,8 @@
 <meta name="description" content="Find billig benzin, diesel og elopladning nær dig i hele Danmark. Sammenlign steder, hvor køreturen er regnet med.">
 <meta name="claude:search" content="Danish fuel and EV charging price website for all of Denmark. Use the phone's location or pick a town, choose petrol, diesel or electricity, and it ranks nearby places by total cost including the drive. Petrol-blue page with a yellow price sign. Also: benzinpriser, billig benzin, ladestandere, elbil opladning.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@700;800&display=swap">
+<link rel="canonical" href="https://chri69m5-ship-it.github.io/bedste-braendstof/">
+<link rel="stylesheet" href="leaflet.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#062a30);--ink:light-dark(#08272c,#eaf6f6);--soft:light-dark(#e3f1f1,#0b3a42);--line:light-dark(#9fc3c5,#2f666e);--petrol:#00535f;--sun:#ffd21f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -36,12 +38,17 @@ li:first-child{border-top:4px solid var(--sun)}
 li .n{font-size:23px;overflow-wrap:anywhere}li a{color:inherit;display:inline-block;padding:8px 0}
 li .tot{text-align:right}li .tot b{font-size:26px;display:block}.tot span{font-size:15px}
 #again{margin:12px 0;max-width:320px}#reset{width:auto;margin-top:16px;padding-inline:18px}
+#map{height:min(60vh,420px);border-radius:8px;margin:16px 0 20px;z-index:0;background:var(--soft)}
+.pin{display:grid;place-items:center;border-radius:50%;background:#00535f;color:#fff;border:2px solid #fff;font:700 14px/1 Barlow,sans-serif;box-shadow:0 1px 4px #0008}.pin.top{background:var(--sun);color:#08272c;font-size:18px}.pin.none{background:#5d6f72}
+.me{border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px #1a73e8}
+.nr{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:15px;background:var(--petrol);color:#fff;font-size:17px;margin-right:8px;vertical-align:2px}li:first-child .nr{background:var(--sun);color:#08272c}
+.where{font-weight:600}li a.go,.sign a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;border-radius:6px;padding:0 18px;margin-top:8px;background:#00535f;color:#fff}.sign a{background:#08272c;margin-top:12px}
 .foot{background:var(--petrol);color:#fff;padding-block:40px}.foot p{max-width:68ch;margin-top:12px}.foot a{color:var(--sun)}
 @media(max-width:700px){.set form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.top{grid-template-columns:minmax(0,1fr);gap:0}.top>div:first-child{padding-block:26px 6px}li{grid-template-columns:minmax(0,1fr) 120px}li .i{grid-column:1/-1}li .tot{text-align:left;order:2}li label{order:3}}
 </style></head><body>
 <header class="hero"><div class="wrap top"><div><h1>Bedste brændstof</h1><p>Find det billigste sted at tanke eller lade nær dig, når køreturen er regnet med. Dækker hele Danmark.</p><button id="geo" type="button">Brug min placering</button></div>
-<div class="sign" aria-live="polite"><p class="num name" id="bName">Finder steder …</p><p id="bAddr"></p><span class="num price" id="bPrice">–</span><p id="bWhy"></p></div></div></header>
+<div class="sign" aria-live="polite"><p class="num name" id="bName">Finder steder …</p><p id="bAddr"></p><span class="num price" id="bPrice">–</span><p id="bWhy"></p><a id="bGo" hidden>Vis vej</a></div></div></header>
 <section class="set"><div class="wrap"><form id="f">
 <label>Hvor er du?<select id="from"></select></label>
 <label>Brændstof<select id="fuel"><option value="p">Blyfri 95</option><option value="d">Diesel</option><option value="e">El (opladning)</option></select></label>
@@ -51,13 +58,14 @@ li .tot{text-align:right}li .tot b{font-size:26px;display:block}.tot span{font-s
 <label class="chk" id="fastL" hidden><input id="fast" type="checkbox">Vis kun lynladere</label>
 </form></div></section>
 <main class="wrap list"><h2>Billigste først</h2><p>Ser du en anden pris? Skriv den ind, så sorteres listen igen. Din pris gemmes kun i din browser i 24 timer.</p>
-<p id="stat" aria-live="polite"></p><p id="stat2"></p><button id="again" type="button" hidden>Prøv igen</button><ol id="ol"></ol><button id="reset" type="button">Nulstil priser</button></main>
+<p id="stat" aria-live="polite"></p><p id="stat2"></p><button id="again" type="button" hidden>Prøv igen</button><div id="map" role="region" aria-label="Kort over steder" hidden></div><ol id="ol"></ol><button id="reset" type="button">Nulstil priser</button></main>
 <footer class="foot"><div class="wrap"><h2>Om siden</h2>
 <p>Benzin og diesel: Priserne hentes automatisk fra <a href="https://benzinsignal.dk/data">BenzinSignal</a>. De viser kædens gennemsnitlige listepris, så din tankstation kan have en anden pris. Rabatter med app og kort er ikke med.</p>
 <p>El: Priserne er vejledende priser uden abonnement, slået op den 31. december 2026. De opdateres ikke automatisk, og de kan ændre sig fra time til time. Tjek altid prisen i operatørens app eller på laderen.</p>
 <p>Steder kommer fra <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-bidragydere</a>. Nogle kan mangle eller være lukket.</p>
-<p>Afstande er skøn: luftlinje plus 30 %, og køreturen regnes frem og tilbage. Ved fjorde og øer kan turen være meget længere.</p>
-<p>Din placering: Siden bruger den kun, når du trykker på knappen. Den afrundes til cirka 1 km, før den sendes til OpenStreetMaps søgetjeneste Overpass for at finde steder nær dig. Vi gemmer den ikke på en server.</p></div></footer>
+<p>Afstande er skøn: luftlinje plus 30 %. Retningen er i luftlinje, og køreturen regnes frem og tilbage. Ved fjorde og øer kan turen være meget længere.</p>
+<p>Din placering: Siden bruger den kun, når du trykker på knappen. Den afrundes til cirka 1 km, før den sendes til OpenStreetMaps søgetjeneste Overpass for at finde steder nær dig. Kortet hentes også fra OpenStreetMap, som derfor kan se, hvilket område du kigger på. Vi gemmer ikke din placering på en server.</p></div></footer>
+<script src="leaflet.js"></script>
 <script>{
 const $=i=>document.getElementById(i),KEY='braendstof2';
 const T={'Vedbæk':[55.853,12.561],'København':[55.676,12.568],'Aarhus':[56.157,10.211],'Odense':[55.396,10.388],'Aalborg':[57.048,9.919],'Esbjerg':[55.476,8.459],'Randers':[56.461,10.036],'Kolding':[55.490,9.472],'Horsens':[55.861,9.850],'Vejle':[55.709,9.536],'Roskilde':[55.642,12.080],'Herning':[56.137,8.976],'Silkeborg':[56.170,9.545],'Næstved':[55.230,11.761],'Fredericia':[55.566,9.753],'Viborg':[56.453,9.402],'Køge':[55.458,12.182],'Holstebro':[56.360,8.616],'Slagelse':[55.403,11.355],'Helsingør':[56.036,12.614],'Hillerød':[55.928,12.301],'Holbæk':[55.717,11.713],'Sønderborg':[54.909,9.792],'Svendborg':[55.060,10.607],'Hjørring':[57.464,9.982],'Frederikshavn':[57.441,10.537],'Thisted':[56.955,8.694],'Nykøbing Falster':[54.769,11.874],'Rønne':[55.101,14.707]};
@@ -84,50 +92,68 @@ function price(p){
  if(p.k==='l')return c[4]||0;if(p.k==='n')return c[5]||0;
  return c[4]&&!c[5]?c[4]:0;
 }
+const R=['nord','nordøst','øst','sydøst','syd','sydvest','vest','nordvest'];
+const way=(a,b,c,d)=>R[Math.round((Math.atan2((d-b)*Math.cos(a*Math.PI/180),c-a)*180/Math.PI+360)/45)%8];
+const nav=r=>`https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
+const title=r=>r.n+(r.by&&!r.n.includes(r.by)?', '+r.by:'');
+const street=r=>/\d{4} /.test(r.ad)||(r.ad&&r.ad!==r.by)?r.ad:r.by?'Ved '+r.by+' (præcis adresse mangler, se kortet)':'Adresse mangler, se kortet';
+let map,pins;
+function chart(rows,a,b){
+ const m=$('map');if(!window.L||!rows.length){m.hidden=true;return}m.hidden=false;
+ if(!map){map=L.map(m,{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);pins=L.layerGroup().addTo(map)}
+ pins.clearLayers();
+ rows.forEach((r,i)=>{const z=i?28:40;L.marker([r.lat,r.lon],{title:title(r),alt:`${i+1}. ${title(r)}`,zIndexOffset:1000-i*10,icon:L.divIcon({className:'pin'+(i?'':' top')+(r.p?'':' none'),html:String(i+1),iconSize:[z,z]})}).bindPopup(`<b>${i+1}. ${esc(title(r))}</b><br>${esc(street(r))}<br>${r.p?da(r.p)+' kr.':'Ingen pris'}<br><a href="${nav(r)}">Vis vej</a>`).addTo(pins)});
+ L.marker([a,b],{title:S.from==='me'?'Du er her':S.from,alt:S.from==='me'?'Du er her':S.from,zIndexOffset:2000,icon:L.divIcon({className:'me',iconSize:[20,20]})}).bindPopup(S.from==='me'?'Du er her':esc(S.from)).addTo(pins);
+ const k=[a,b,S.fuel,S.fast,places.length].join();if(m.dataset.k!==k){m.dataset.k=k;map.invalidateSize();map.fitBounds([[a,b],...rows.slice(0,8).map(r=>[r.lat,r.lon])],{padding:[30,30],maxZoom:15})}
+}
 function draw(){
  const[a,b]=pos(),e=el(),A=+(e?S.kwh:S.litres)||40,E=+(e?S.kmk:S.kml)||(e?6:16),u=e?'kWh':'liter',U=e?'kWh':'l';
  let rows=places.filter(p=>!e||!S.fast||p.k==='l').map(s=>{const p=mine(s.id+S.fuel)||price(s),d=km(a,b,s.lat,s.lon),trip=p&&!S.pass?2*d/E*p:0;return{...s,p,d,trip,t:p?p*A+trip:Infinity}});
  rows.sort((x,y)=>x.t===y.t?x.d-y.d:x.t<y.t?-1:1);rows=rows.slice(0,30);
  const w=rows[0],pr=rows.filter(r=>r.p),z=pr[pr.length-1];
- $('bName').textContent=w?w.n:$('again').hidden?'Ingen steder fundet':'Kunne ikke hente steder';$('bAddr').textContent=w?w.ad:'';
+ $('bName').textContent=w?title(w):$('again').hidden?'Ingen steder fundet':'Kunne ikke hente steder';$('bAddr').textContent=w?street(w):'';$('bGo').hidden=!w;if(w)$('bGo').href=nav(w);
+ const from=S.from==='me'&&me?'dig':S.from+' centrum',far=r=>r.d<.3?`Lige ved ${from}`:`${da(r.d,1)} km ${way(a,b,r.lat,r.lon)} for ${from}`;chart(rows,a,b);
  $('bPrice').innerHTML=w&&w.p?`${da(w.p)} <small>kr./${U}</small>`:'–';
- $('bWhy').textContent=w&&w.p?`${Math.round(w.t)} kr. for ${String(A).replace('.',',')} ${u}${S.pass?'':' inkl. køreturen'}. ${da(w.d,1)} km væk.${pr.length>1?` Op til ${Math.round(z.t-w.t)} kr. at spare.`:''}`:w?'Skriv en pris nedenfor for at sammenligne.':'';
- $('ol').innerHTML=rows.map(r=>`<li><div class="i"><p class="num n">${esc(r.n)}</p><p>${esc(r.ad)}${e?(r.ad?' · ':'')+(r.k==='l'?'Lynlader':r.k==='n'?'Normal lader':'Ladetype ukendt'):''}</p><a href="https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}">Vis vej</a></div><label>Pris, kr./${U}<input id="p-${esc(r.id)}" data-id="${esc(r.id)}" type="number" step="0.01" min="0.1" max="50" inputmode="decimal" placeholder="Skriv pris" value="${r.p?kr(r.p):''}"></label><div class="tot"><b class="num">${r.p?Math.round(r.t)+' kr.':'Ingen pris'}</b><span>ca. ${da(r.d,1)} km væk${r.trip?`, køreturen koster ${Math.round(r.trip)} kr.`:''}</span></div></li>`).join('');
+ $('bWhy').textContent=w&&w.p?`${Math.round(w.t)} kr. for ${String(A).replace('.',',')} ${u}${S.pass?'':' inkl. køreturen'}. ${far(w)}.${pr.length>1?` Op til ${Math.round(z.t-w.t)} kr. at spare.`:''}`:w?'Skriv en pris nedenfor for at sammenligne.':'';
+ $('ol').innerHTML=rows.map((r,i)=>`<li><div class="i"><p class="num n"><span class="nr">${i+1}</span>${esc(title(r))}</p><p>${esc(street(r))}</p><p class="where">${esc(far(r))}${e?' · '+(r.k==='l'?'Lynlader':r.k==='n'?'Normal lader':'Ladetype ukendt'):''}</p><a class="go" href="${nav(r)}">Vis vej</a></div><label>Pris, kr./${U}<input id="p-${esc(r.id)}" data-id="${esc(r.id)}" type="number" step="0.01" min="0.1" max="50" inputmode="decimal" placeholder="Skriv pris" value="${r.p?kr(r.p):''}"></label><div class="tot"><b class="num">${r.p?Math.round(r.t)+' kr.':'Ingen pris'}</b><span>${r.trip?`heraf køretur ${Math.round(r.trip)} kr.`:''}</span></div></li>`).join('');
 }
 // Grov sortering, så steder i Sverige og Tyskland ikke kommer med
 const dk=(a,o)=>!((a>55.28&&o>12.685&&o<14.6)||(a>56.13&&o>12.4)||a<54.55||(o<9.9&&a<(o<9.2?54.895:54.805)));
+const cnt=x=>x.filter(o=>o.tags?.amenity).length;
 async function ask(kind,la,lo,m){
- const q=`[out:json][timeout:15];nwr["amenity"="${kind}"](around:${m},${la},${lo});out tags center 1500;`;let empty=0;
+ const q=`[out:json][timeout:15];(nwr["amenity"="${kind}"](around:${m},${la},${lo});node["place"~"^(city|town|village|suburb)$"](around:${m+4000},${la},${lo}););out center 3000;`;let empty=0;
  for(const h of['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'])try{
   const r=await fetch(h,{method:'POST',body:new URLSearchParams({data:q}),signal:AbortSignal.timeout(12000)});
-  if(!r.ok)continue;const j=await r.json();if(j.elements.length)return j.elements;if(!j.remark&&++empty>1)return[];
+  if(!r.ok)continue;const j=await r.json();if(cnt(j.elements))return j.elements;if(!j.remark&&++empty>1)return[];
  }catch(e){}
  if(empty)return[];throw 0;
 }
 function tidy(x,e){
- const out=[];
+ const out=[],P=x.filter(o=>o.tags?.place&&o.tags.name&&o.lat!=null);
  for(const o of x){
-  const t=o.tags||{},lat=o.lat??o.center?.lat,lon=o.lon??o.center?.lon;
+  const t=o.tags||{};if(!t.amenity)continue;
+  const lat=o.lat??o.center?.lat,lon=o.lon??o.center?.lon;
   if(lat==null||!dk(lat,lon)||/^(private|no)$/.test(t.access||'')||t.hgv==='only'||t['seamark:type']||t.boat==='yes')continue;
   const c=chain(t),k=e?speed(t):'',n=c?c[0]:t.name||t.brand||t.operator||(e?'Ladestander':'Tankstation');
+  let by=t['addr:city']||'',bd=1/0;if(!by)for(const q of P){const d=km(lat,lon,q.lat,q.lon);if(d<bd){bd=d;by=q.tags.name}}
   if(out.some(p=>p.n===n&&p.k===k&&km(p.lat,p.lon,lat,lon)<.13))continue;
-  out.push({id:o.type[0]+o.id,n,c,k,lat,lon,ad:[[t['addr:street'],t['addr:housenumber']].filter(Boolean).join(' '),[t['addr:postcode'],t['addr:city']].filter(Boolean).join(' ')].filter(Boolean).join(', ')});
+  out.push({id:o.type[0]+o.id,n,c,k,lat,lon,by,ad:[[t['addr:street'],t['addr:housenumber']].filter(Boolean).join(' '),[t['addr:postcode'],t['addr:city']].filter(Boolean).join(' ')].filter(Boolean).join(', ')});
  }
  return out;
 }
 async function find(){
- const id=++run,e=el(),kind=e?'charging_station':'fuel',[la,lo]=pos().map(n=>n.toFixed(2)),ck=[kind,la,lo].join();
- places=[];$('ol').innerHTML='';$('again').hidden=true;$('bName').textContent='Finder steder …';$('bAddr').textContent=$('bWhy').textContent=$('stat2').textContent='';$('bPrice').textContent='–';
+ const id=++run,e=el(),kind=e?'charging_station':'fuel',[la,lo]=pos().map(n=>n.toFixed(2)),ck=['v2',kind,la,lo].join();
+ places=[];$('ol').innerHTML='';$('map').hidden=true;$('bGo').hidden=true;$('again').hidden=true;$('bName').textContent='Finder steder …';$('bAddr').textContent=$('bWhy').textContent=$('stat2').textContent='';$('bPrice').textContent='–';
  let x;
  try{x=JSON.parse(sessionStorage.getItem(ck))}catch(er){}
  try{
-  if(!x){x=await ask(kind,la,lo,10000);if(x.length<5){const y=await ask(kind,la,lo,30000).catch(()=>x);if(y.length>x.length)x=y}if(x.length)try{sessionStorage.setItem(ck,JSON.stringify(x))}catch(er){}}
+  if(!x){x=await ask(kind,la,lo,10000);if(cnt(x)<5){const y=await ask(kind,la,lo,30000).catch(()=>x);if(cnt(y)>cnt(x))x=y}if(cnt(x))try{sessionStorage.setItem(ck,JSON.stringify(x))}catch(er){}}
   if(id!==run)return;
   places=tidy(x,e);
   if(!places.length)$('stat2').textContent='Ingen steder fundet inden for 30 km. Siden dækker kun Danmark.';
  }catch(er){
   if(id!==run)return;
-  if(!e)places=FALL.map((s,i)=>({id:'f'+i,n:s[0],c:C.find(c=>c[0]===s[0]),k:'',ad:s[1],lat:s[2],lon:s[3]})).filter(p=>km(+la,+lo,p.lat,p.lon)<25);
+  if(!e)places=FALL.map((s,i)=>({id:'f'+i,n:s[0],c:C.find(c=>c[0]===s[0]),k:'',ad:s[1],by:s[1].split(' ').pop(),lat:s[2],lon:s[3]})).filter(p=>km(+la,+lo,p.lat,p.lon)<25);
   $('stat2').textContent='Kortsøgningen har travlt lige nu.'+(places.length?' Viser kun nogle få steder.':'')+' Tryk på Prøv igen.';$('again').hidden=false;
  }
  draw();
