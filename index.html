@@ -63,14 +63,14 @@ section,main,#map,h2{scroll-margin-top:64px}details{margin-top:8px}summary{curso
 h2{font-size:30px;letter-spacing:-.01em}input,select,button{border-radius:12px;min-height:46px}
 select{appearance:none;background-image:linear-gradient(45deg,#0000 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,#0000 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px;text-overflow:ellipsis}
 #bar{background:#073640;box-shadow:0 1px 0 #ffffff14}#menu{background:#073640;border-radius:0 0 18px 18px}
-.hero{position:relative;background:#123d45;isolation:isolate}.scene{position:absolute;inset:0 0 auto;width:100%;height:400px;z-index:-1}
-.hero .top{gap:0 40px;align-items:start}.top>div:first-child{padding-block:26px 0;min-height:382px;display:flex;flex-direction:column}
-h1{font-size:clamp(34px,5.2vw,52px);max-width:11em;text-shadow:0 2px 14px #06303c99;letter-spacing:-.01em}
-#geo{width:auto;align-self:flex-start;padding-inline:24px;border-radius:26px;box-shadow:0 6px 18px #0004}
-.sign{border-radius:20px;padding:20px 20px 22px;margin:0 0 28px;box-shadow:0 14px 34px #0006,inset 0 -6px 0 #e0b400;position:relative}
+.hero{position:relative;background:#123d45;isolation:isolate}.scene{position:absolute;inset:0 0 auto;width:100%;height:300px;z-index:-1}
+.hero .top{gap:0 40px;align-items:start}.top>div:first-child{padding-block:26px 0;min-height:236px;display:flex;flex-direction:column}
+h1{font-size:clamp(31px,5.2vw,52px);max-width:11em;text-shadow:0 2px 14px #06303c99;letter-spacing:-.01em}
+#geo{margin:0;min-height:46px;font-size:16px;border-radius:12px}.wh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.wh #geo{width:auto;padding-inline:16px}
+.sign{border-radius:20px;padding:20px 20px 22px;margin:16px 0 28px;box-shadow:0 14px 34px #0006,inset 0 -6px 0 #e0b400;position:relative}
 .sign .name{font-size:30px}.sign .price{border-radius:14px;margin:14px 0;padding:10px 18px 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.sign .price small{white-space:nowrap}
 .sign a{width:100%;justify-content:center;border-radius:14px;min-height:52px;font-size:18px}.best{background:#08272c;color:#ffd21f;width:max-content;border-radius:20px;padding:5px 14px 5px 10px;font-size:15px}.best .cr{height:18px;width:24px;fill:#ffd21f;stroke:none}
-.set{background:none;padding-block:24px 0}.set .wrap>form{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh)}.set form{grid-template-columns:minmax(0,1fr)}.set select,.set input{background-color:var(--soft);border-color:#0000}
+.set{background:none;padding:0;color:var(--ink)}.set form{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh)}.set form{grid-template-columns:minmax(0,1fr)}.set select,.set input{background-color:var(--soft);border-color:#0000}.set select{padding:6px 28px 6px 12px;background-position:calc(100% - 17px) 50%,calc(100% - 11px) 50%}.set .chk input{appearance:none;flex:none;width:26px;height:26px;min-height:0;padding:0;border-radius:7px;border:2px solid var(--mut);background:none center/18px no-repeat}.set .chk input:checked{background-color:var(--sun);border-color:var(--sun);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308272c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l6 6L20 6'/%3E%3C/svg%3E")}
 .fu{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;order:-1}.fu::-webkit-scrollbar{display:none}.fu button{flex:none;width:auto;border:0;border-radius:23px;padding-inline:18px;background:var(--soft)}.fu [aria-pressed=true]{background:var(--sun);color:#08272c}.fs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:6px 0}summary::-webkit-details-marker{display:none}summary::after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 0;transition:transform .15s}details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
 .tabs{background:var(--soft);border-radius:14px;padding:4px;gap:4px}.tabs button{border:0;background:none;border-radius:11px}.tabs [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0003}
@@ -89,7 +89,7 @@ ol>li{background:var(--card);border-radius:20px;padding:16px 16px 6px;margin:0;b
 .src{color:var(--mut);opacity:1;font-size:15px}#cf{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh)}#cf select{background-color:var(--soft);border:0}#ck button{background:var(--soft);border:0;border-radius:23px;padding-inline:16px}#ck [data-k=ok]{background:light-dark(#d9efdf,#17452c);color:light-dark(#14522c,#bff0cf)}
 #feed li{background:var(--card);border-radius:16px;box-shadow:var(--sh)}.tag{border-radius:20px;padding:2px 12px}
 .foot{background:#073640}.foot summary::after{border-color:#fff}
-@media(min-width:621px){.scene{height:100%}.top>div:first-child{min-height:0;padding-block:30px}h1{font-size:44px}.sign{margin-block:40px}.set form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fu{grid-column:1/-1}}
+@media(min-width:800px){.scene{height:100%}.hero .top{grid-template-rows:auto 1fr;padding-bottom:40px}.top>div:first-child{min-height:0;padding-block:34px 22px}h1{font-size:44px}.sign{grid-column:2;grid-row:1/3;margin:34px 0 0}}@media(max-width:799px){.hero .top{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="bar"><a href="#top">Bedste brændstof</a><button id="mb" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></div>
@@ -100,17 +100,17 @@ ol>li{background:var(--card);border-radius:20px;padding:16px 16px 6px;margin:0;b
 <path fill="#123d45" d="M0 344h800v76H0z"/><path fill="#0d3139" d="M0 384h800v36H0z"/><path stroke="#ffd21f" stroke-width="4" stroke-dasharray="46 34" d="M0 402h800"/>
 <path fill="url(#gl)" d="M262 236h286l34 110H228z"/><path fill="#0b2a31" d="M296 236h12v110h-12zM500 236h12v110h-12z"/><path fill="#fff" d="M240 196h330v40H240z"/><path fill="#ffd21f" d="M240 222h330v14H240z"/><path fill="#d8e6e6" d="M548 196h22v26h-22z"/>
 <g><rect x="338" y="286" width="34" height="60" rx="5" fill="#ffd21f"/><rect x="364" y="286" width="8" height="60" rx="3" fill="#e0b400"/><rect x="344" y="293" width="17" height="14" rx="2" fill="#08272c"/><path fill="none" stroke="#08272c" stroke-width="4" stroke-linecap="round" d="M374 300c12 0 10 14 10 22s-8 10-8 0"/><rect x="438" y="286" width="34" height="60" rx="5" fill="#ffd21f"/><rect x="464" y="286" width="8" height="60" rx="3" fill="#e0b400"/><rect x="444" y="293" width="17" height="14" rx="2" fill="#08272c"/></g>
-<g><path fill="#c8432b" d="M592 372c-6 0-8-4-8-9v-10c0-7 5-9 14-11l18-4 18-19c3-3 7-5 12-5h42c6 0 10 2 14 7l15 19 12 3c7 2 9 5 9 11v9c0 6-3 9-9 9z"/><path fill="#a5321e" d="M584 358h154v5c0 6-3 9-9 9H592c-6 0-8-4-8-9z"/><path fill="#cfeef0" d="M630 338l14-14c2-2 4-3 7-3h12v17zM670 321h16c4 0 6 1 9 4l10 13h-35z"/><circle cx="620" cy="372" r="13" fill="#0b1d22"/><circle cx="620" cy="372" r="5" fill="#9fb6b9"/><circle cx="706" cy="372" r="13" fill="#0b1d22"/><circle cx="706" cy="372" r="5" fill="#9fb6b9"/><path fill="#fff3c4" d="M584 350h9v7h-9z"/></g></svg><div class="wrap top"><div><h1>Find den laveste pris nær dig</h1><button id="geo" type="button">Brug min placering</button></div>
-<div class="sign" aria-live="polite"><p class="best" id="crown" hidden><svg class="cr" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 16 1 4l6 5 5-8 5 8 6-5-1 12z"/></svg><span id="ct"></span></p><p class="num name" id="bName">Finder steder …</p><p id="bAddr"></p><span class="num price" id="bPrice">–</span><p id="bWhy"></p><a id="bGo" hidden>Vis vej</a></div></div></header>
-<section class="set" id="valg"><div class="wrap"><form id="f">
-<label>Hvor er du?<select id="from"></select></label>
+<g><path fill="#c8432b" d="M592 372c-6 0-8-4-8-9v-10c0-7 5-9 14-11l18-4 18-19c3-3 7-5 12-5h42c6 0 10 2 14 7l15 19 12 3c7 2 9 5 9 11v9c0 6-3 9-9 9z"/><path fill="#a5321e" d="M584 358h154v5c0 6-3 9-9 9H592c-6 0-8-4-8-9z"/><path fill="#cfeef0" d="M630 338l14-14c2-2 4-3 7-3h12v17zM670 321h16c4 0 6 1 9 4l10 13h-35z"/><circle cx="620" cy="372" r="13" fill="#0b1d22"/><circle cx="620" cy="372" r="5" fill="#9fb6b9"/><circle cx="706" cy="372" r="13" fill="#0b1d22"/><circle cx="706" cy="372" r="5" fill="#9fb6b9"/><path fill="#fff3c4" d="M584 350h9v7h-9z"/></g></svg><div class="wrap top"><div><h1>Find den laveste pris nær dig</h1></div>
+<section class="set" id="valg" aria-label="Vælg sted og brændstof"><form id="f">
+<div class="wh"><label>Hvor er du?<select id="from"></select></label><button id="geo" type="button">Brug min placering</button></div>
 <div class="fu" id="chips" role="group" aria-label="Brændstof"></div><label class="fs">Brændstof<select id="fuel"><option value="p">Blyfri 95</option><option value="h">Premium benzin (98/100)</option><option value="d">Diesel</option><option value="x">Premium diesel</option><option value="b">Biodiesel (BIO100)</option><option value="a">AdBlue</option><option value="e">El (opladning)</option></select></label>
 <label class="chk" id="fastL" hidden><input id="fast" type="checkbox">Vis kun lynladere</label>
 <details id="car"><summary>Flere valg</summary><div class="cg"><label>Afstand<select id="rad"><option value="10">Op til 10 km</option><option value="25">Op til 25 km</option><option value="50">Op til 50 km</option><option value="999">Hele Danmark</option></select></label><label><span id="lAmt">Antal liter</span><input id="amt" type="number" min="1" max="200" inputmode="decimal"></label>
 <label><span id="lEco">Bilens km pr. liter</span><input id="eco" type="number" min="1" max="50" step="0.1" inputmode="decimal"></label>
 <label class="chk"><input id="pass" type="checkbox">Jeg kører alligevel forbi, så regn ikke køreturen med</label>
 </div></details>
-</form></div></section>
+</form></section>
+<div class="sign" aria-live="polite"><p class="best" id="crown" hidden><svg class="cr" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 16 1 4l6 5 5-8 5 8 6-5-1 12z"/></svg><span id="ct"></span></p><p class="num name" id="bName">Finder steder …</p><p id="bAddr"></p><span class="num price" id="bPrice">–</span><p id="bWhy"></p><a id="bGo" hidden>Vis vej</a></div></div></header>
 <main class="wrap list"><h2 id="kort">Kort</h2>
 <div class="tabs" role="group" aria-label="Vælg kort"><button id="tP" type="button">Kort med priser</button><button id="tG" type="button">Google Maps</button></div><p id="mapnote"></p>
 <div id="box"><iframe id="g" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe><div id="map" role="region" aria-label="Kort over steder"></div><button id="rf" type="button" aria-label="Opdater kort og priser" title="Opdater"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 3v5h-5"/></svg></button><button id="mig" type="button" aria-label="Vis min placering" title="Min placering"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="view" type="button" aria-live="polite" hidden></button><button id="here" type="button" hidden>Søg i dette område</button><button id="dk" type="button">Hele Danmark</button><button id="big" type="button">Stort kort</button></div>
@@ -325,10 +325,10 @@ function form(){
  $('lAmt').textContent=e?'Antal kWh':'Antal liter';$('lEco').textContent=e?'Bilens km pr. kWh':'Bilens km pr. liter';$('fastL').hidden=!e;note();
 }
 function locate(){
- const g=$('geo');if(!navigator.geolocation){g.textContent='Placering virker ikke her. Vælg en by';return}
+ const g=$('geo');if(!navigator.geolocation){g.textContent='Vælg en by';return}
  g.textContent='Finder dig …';
- navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];S.from='me';save();g.textContent='Opdater min placering';form();find()},
- e=>{g.textContent=e.code===1?'Placering er slået fra. Vælg en by':'Kunne ikke finde dig. Prøv igen';if(S.from==='me'&&!me){S.from='Vedbæk';form();find()}},{timeout:12000,maximumAge:3e5});
+ navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];S.from='me';save();g.textContent='Opdater';form();find()},
+ e=>{g.textContent=e.code===1?'Slået fra, vælg en by':'Prøv igen';if(S.from==='me'&&!me){S.from='Vedbæk';form();find()}},{timeout:12000,maximumAge:3e5});
 }
 $('geo').addEventListener('click',locate);
 $('chips').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v||v===S.fuel)return;const x=$('chips').scrollLeft;$('fuel').value=v;$('fuel').dispatchEvent(new Event('input',{bubbles:true}));$('chips').scrollLeft=x});
