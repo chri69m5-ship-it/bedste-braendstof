@@ -79,7 +79,7 @@ section,main,#map,h2{scroll-margin-top:64px}details{margin-top:8px}summary{curso
 <section class="wrap chat"><h2 id="chat">Live chat</h2><p id="live" class="src">Forbinder …</p>
 <div id="log" role="log" aria-label="Beskeder" tabindex="0"></div>
 <form id="lf"><input id="lt" maxlength="200" autocomplete="off" aria-label="Skriv en besked" placeholder="Skriv en besked"><button type="submit">Send</button></form><p id="lm" aria-live="polite"></p>
-<p class="src">Alle kan læse med. Skriv ikke navne, telefonnumre eller andre private oplysninger. Links og grimt sprog bliver ikke vist. Beskeder forsvinder efter 12 timer.</p>
+<p class="src">Alle kan læse med. Skriv ikke navne, telefonnumre eller andre private oplysninger. Links og grimt sprog bliver stoppet. Beskeder forsvinder efter 12 timer.</p>
 <h2 id="adv">Anmeld et problem</h2>
 <form id="cf"><label>Hvor?<select id="cs"></select></label><fieldset><legend>Hvad sker der?</legend><div id="ck"></div></fieldset></form>
 <p id="cm" aria-live="polite"></p>
@@ -91,7 +91,7 @@ section,main,#map,h2{scroll-margin-top:64px}details{margin-top:8px}summary{curso
 <p>Steder kommer fra <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-bidragydere</a>. Nogle kan mangle eller være lukket.</p>
 <p>Afstande er skøn: luftlinje plus 30 %. Retningen er i luftlinje, og køreturen regnes frem og tilbage. Ved fjorde og øer kan turen være meget længere.</p>
 <p>Din placering: Siden bruger den kun, når du trykker på knappen, og listen over steder findes på din egen telefon. Kortet hentes fra OpenStreetMap, som derfor kan se, hvilket område du kigger på. Hvis vores liste ikke kan hentes, sendes din placering afrundet til cirka 1 km til søgetjenesten Overpass. Vi gemmer ikke din placering på en server.</p>
-<p>Chat og advarsler går gennem tjenesten ntfy.sh, som modtager din IP-adresse, når du bruger siden. Beskeder er offentlige, vises under et tilfældigt navn og slettes efter 12 timer.</p>
+<p>Chat og advarsler gemmes hos Supabase i Stockholm. Beskeder er offentlige, vises under et tilfældigt navn og forsvinder efter 12 timer. For at stoppe spam gemmes din IP-adresse i kodet form i op til en time efter en besked, og sammen med en anmeldelse, hvis du anmelder en besked.</p>
 <p>Google Maps hentes først, når du selv vælger det. Så modtager Google din IP-adresse og stedet, du ser på, og kan sætte cookies. Dit valg huskes, indtil du skifter tilbage.</p>
 <p>Oplysninger om butik, bilvask og åbningstid kommer fra OpenStreetMap og kan være forældede.</p>
 <p>Adresser med "Ca." er den nærmeste adresse i kortdata. Listen over steder opdateres hver uge.</p></details></div></footer>
@@ -294,48 +294,50 @@ $('geo').addEventListener('click',locate);
 $('dk').addEventListener('click',()=>map?.fitBounds([[54.55,8.05],[57.76,15.2]]));$('more').addEventListener('click',()=>{show+=20;draw()});
 $('mig').addEventListener('click',()=>{if(S.g)tab(false);if(me&&S.from==='me'&&map?._loaded){map.closePopup();map.setView(me,13)}else{$('map').dataset.k='';locate()}});
 // Advarsler: faste beskeder uden fri tekst, så ingen kan skrive grimme ting eller private oplysninger
-const K={closed:'Lukket',empty:'Udsolgt',pump:'Stander virker ikke',queue:'Lang kø',price:'Forkert pris',pay:'Betaling virker ikke',ok:'Alt virker'},CH='https://ntfy.sh/bedste-braendstof-dk-7f3q9x';
+const K={closed:'Lukket',empty:'Udsolgt',pump:'Stander virker ikke',queue:'Lang kø',price:'Forkert pris',pay:'Betaling virker ikke',ok:'Alt virker'},DBU='https://hxzotrbvpjdtbiitbmvp.supabase.co',DBK='sb_publishable_ctSj27Hqh3fK0rYZSLAoSg_IyfZRiRt';
 let feed=[],sent=0;const clock=t=>new Date(t*1000).toLocaleString('da-DK',{timeZone:'Europe/Copenhagen',hour:'2-digit',minute:'2-digit'});
 async function book(f){const k=f==='charging'?'charging_station':'fuel';if(!DB[f])try{DB[f]=await(await fetch(`data/${f}.json`)).json()}catch(e){return[]}if(f==='fuel')await exact();return ALL[f]??=tidy((f==='charging'?DB[f]:mix()).map(o=>({...o,tags:{...o.tags,amenity:k}})),f==='charging')}
-const RAW=new Map();let ES,BL=[],hid=[],dirty,bad_=0;try{hid=JSON.parse(localStorage.getItem('skjult')||'[]')}catch(e){}
+const RAW=new Map();let SB,CHN,hid=[],dirty,bad_=0;try{hid=JSON.parse(localStorage.getItem('skjult')||'[]')}catch(e){}
 if(!S.nick){S.nick='Bilist '+(1000+Math.floor(Math.random()*9000));save()}
 // Filteret bruges både før afsendelse og ved visning, så beskeder uden om siden også stoppes
 const UGLY=/(^|[^\p{L}])(fuck\p{L}*|bitch\p{L}*|luder\p{L}*|kælling\p{L}*|fisse\p{L}*|kusse\p{L}*|røvhul\p{L}*|pik|pikke|nazi\p{L}*|perker\p{L}*|neger\p{L}*|nigg\p{L}*|svans\p{L}*|bøsserøv\p{L}*|spasser\p{L}*|mongol|porno\p{L}*|voldt\p{L}*|dræb\p{L}*|ihjel|selvmord\p{L}*|cunt\p{L}*|whore\p{L}*|rape\p{L}*|kill)(?=$|[^\p{L}])/iu;
 const why=t=>/https?:|www\.|\b[\w-]+\.(dk|com|net|org|io|me|ru|xyz|info|app|gg|link|site)\b/i.test(t)?'Links er ikke tilladt.':/\S+@\S+/.test(t)||t.replace(/[\s.\-()+]/g,'').match(/\d{8,}/)?'Skriv ikke telefonnumre, mail eller andre private oplysninger.':UGLY.test(t.normalize('NFKC'))?'Hold en god tone. Beskeden blev ikke sendt.':'';
-const take=l=>{let m;try{m=JSON.parse(l)}catch(e){return}if(m.event!=='message'||!m.id||RAW.has(m.id))return;RAW.set(m.id,m);clearTimeout(dirty);dirty=setTimeout(show_,120)};
-function tune(){
- if(document.hidden){ES?.close();ES=null;return}if(ES||!self.EventSource)return;
- ES=new EventSource(CH+'/sse?since=12h');ES.onopen=()=>{$('live').textContent='Live. Du hedder '+S.nick+'.'};ES.onmessage=e=>take(e.data);ES.onerror=()=>{$('live').textContent='Forbindelsen er væk. Prøver igen …';if(ES?.readyState===2)ES=null};
+const NEJ={LINK:'Links er ikke tilladt.',PRIVAT:'Skriv ikke telefonnumre, mail eller andre private oplysninger.',TONE:'Hold en god tone. Beskeden blev ikke sendt.',VENT:'Vent lidt, før du sender igen.',UGYLDIG:'Beskeden kunne ikke bruges. Prøv at skrive den om.'};
+const ls=()=>new Promise((ok,no)=>{if(self.supabase)return ok();const x=document.createElement('script');x.src='supabase.js';x.onload=ok;x.onerror=no;document.head.append(x)});
+const lib=()=>SB??=ls().then(()=>supabase.createClient(DBU,DBK,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})).catch(e=>{SB=null;throw e});
+async function rpc(n,a){const{data,error}=await(await lib()).rpc(n,a);if(error)throw Error(NEJ[error.message]||'Beskeden blev ikke sendt. Prøv igen om lidt.');return Array.isArray(data)?data[0]:data}
+const take=m=>{if(!m?.id||m.skjult)return;RAW.set(m.id,m);clearTimeout(dirty);dirty=setTimeout(show_,60)};
+async function tune(){
+ if(document.hidden||CHN)return;CHN=1;
+ try{const c=await lib();CHN=c.channel('beskeder').on('postgres_changes',{event:'INSERT',schema:'public',table:'beskeder'},p=>take(p.new)).subscribe(t=>{
+  if(t==='SUBSCRIBED')$('live').textContent='Live. Du hedder '+S.nick+'.';else if(t!=='CLOSED')$('live').textContent='Forbindelsen er væk. Prøver igen …'})}catch(e){CHN=null}
 }
 function talk(){
- const L=$('log'),end=L.scrollHeight-L.scrollTop-L.clientHeight<60,now=Date.now()/1e3,x=[];
- for(const m of RAW.values()){if(now-m.time>43200||BL.includes(m.id)||hid.includes(m.id))continue;let d;try{d=JSON.parse(m.message)}catch(e){continue}
-  if(d?.v!==2||typeof d.t!=='string'||!/^Bilist \d{4}$/.test(d.n||''))continue;const t=d.t.replace(/\s+/g,' ').trim();if(!t||t.length>200||why(t))continue;x.push({id:m.id,time:m.time,n:d.n,t})}
- x.sort((a,b)=>a.time-b.time);
- L.innerHTML=x.length?x.slice(-150).map(m=>`<div class="${m.n===S.nick?'my':''}"><small>${m.n===S.nick?'Dig':esc(m.n)}, kl. ${clock(m.time)}<button type="button" data-hide="${esc(m.id)}">Skjul</button></small>${esc(m.t)}</div>`).join(''):'<div class="no">Ingen beskeder endnu. Skriv den første.</div>';if(end)L.scrollTop=L.scrollHeight;
+ const L=$('log'),end=L.scrollHeight-L.scrollTop-L.clientHeight<60,x=[...RAW.values()].filter(m=>m.type==='chat'&&!hid.includes(m.id)&&Date.now()-new Date(m.created_at)<432e5&&m.tekst&&!why(m.tekst)).sort((a,b)=>a.id-b.id);
+ L.innerHTML=x.length?x.slice(-150).map(m=>`<div class="${m.navn===S.nick?'my':''}"><small>${m.navn===S.nick?'Dig':esc(m.navn)}, kl. ${clock(new Date(m.created_at)/1e3)}${m.navn===S.nick?'':`<button type="button" data-hide="${+m.id}">Anmeld</button>`}</small>${esc(m.tekst)}</div>`).join(''):'<div class="no">Ingen beskeder endnu. Skriv den første.</div>';if(end)L.scrollTop=L.scrollHeight;
 }
-$('log').addEventListener('click',e=>{const i=e.target.dataset.hide;if(!i)return;hid=[...hid,i].slice(-300);try{localStorage.setItem('skjult',JSON.stringify(hid))}catch(x){}talk()});
+$('log').addEventListener('click',e=>{const i=+e.target.dataset.hide;if(!i)return;rpc('rapporter',{b:i}).catch(()=>{});$('lm').textContent='Beskeden er skjult for dig og anmeldt. Efter tre anmeldelser forsvinder den for alle.';hid=[...hid,i].slice(-300);try{localStorage.setItem('skjult',JSON.stringify(hid))}catch(x){}talk()});
 $('lf').addEventListener('submit',async e=>{
  e.preventDefault();const t=$('lt').value.replace(/\s+/g,' ').trim(),M=$('lm');if(!t)return;const w=why(t);if(w){M.textContent=w;return}
- if(Date.now()-bad_<5e3){M.textContent='Vent et øjeblik, før du skriver igen.';return}M.textContent='Sender …';
- try{const q=await fetch(CH,{method:'POST',body:JSON.stringify({v:2,n:S.nick,t}),signal:AbortSignal.timeout(12000)});if(!q.ok)throw 0;bad_=Date.now();$('lt').value='';M.textContent='';take(await q.text());$('log').scrollTop=1e9}
- catch(x){M.textContent='Beskeden blev ikke sendt. Prøv igen om lidt.'}
+ if(Date.now()-bad_<4e3){M.textContent=NEJ.VENT;return}M.textContent='Sender …';
+ try{const m=await rpc('skriv',{n:S.nick,t});bad_=Date.now();$('lt').value='';M.textContent='';take(m);setTimeout(()=>{$('log').scrollTop=1e9},150)}
+ catch(x){M.textContent=Object.values(NEJ).includes(x.message)?x.message:'Beskeden blev ikke sendt. Prøv igen om lidt.'}
 });
 document.addEventListener('visibilitychange',tune);
 async function hear(){
- tune();try{const b=await fetch('blokeret.json?'+Math.floor(Date.now()/6e4));if(b.ok)BL=await b.json()}catch(e){}
- try{const q=await fetch(CH+'/json?poll=1&since=12h',{signal:AbortSignal.timeout(10000)});if(!q.ok)throw 0;for(const l of(await q.text()).split('\n').slice(-1500))take(l);await show_()}
+ if(document.hidden)return;tune();
+ try{const{data,error}=await(await lib()).from('beskeder').select('*').order('id',{ascending:false}).limit(600);if(error)throw error;RAW.clear();for(const m of data)RAW.set(m.id,m);await show_()}
  catch(e){if(!RAW.size){$('feed').innerHTML='<li>Beskederne kunne ikke hentes lige nu.</li>';$('live').textContent='Chatten kunne ikke hentes lige nu.'}}
 }
 async function show_(){
  talk();
  try{
   const out=new Map(),B={};
-  for(const m of[...RAW.values()].sort((a,b)=>a.time-b.time)){let d;if(Date.now()/1e3-m.time>43200||BL.includes(m.id))continue;try{d=JSON.parse(m.message)}catch(e){continue}
-   if(d?.v!==1||!Object.hasOwn(K,d.k)||typeof d.s!=='string'||!/^(fuel|charging)$/.test(d.f))continue;
+  for(const m of[...RAW.values()].sort((a,b)=>a.id-b.id)){
+   if(m.type!=='advarsel'||!Object.hasOwn(K,m.slags)||Date.now()-new Date(m.created_at)>432e5)continue;const d={k:m.slags,s:m.sted,f:m.liste},time=new Date(m.created_at)/1e3;
    const r=(B[d.f]??=await book(d.f)).find(r=>r.id===d.s);if(!r)continue;
    if(d.k==='ok')for(const k of out.keys())if(k.startsWith(d.s+'|'))out.delete(k);
-   const k=d.s+'|'+d.k,o=out.get(k);out.delete(k);out.set(k,{r,k:d.k,t:m.time,n:(o?.n||0)+1})}
+   const k=d.s+'|'+d.k,o=out.get(k);out.delete(k);out.set(k,{r,k:d.k,t:time,n:(o?.n||0)+1})}
   feed=[...out.values()].reverse();
  }catch(e){return}
  const[a,b]=pos();$('feed').innerHTML=feed.length?feed.slice(0,30).map(x=>`<li><b>${esc(title(x.r))}</b><span class="tag ${x.k}">${K[x.k]}</span><span>kl. ${clock(x.t)}, ${da(km(a,b,x.r.lat,x.r.lon),1)} km væk${x.n>1?`, anmeldt ${x.n} gange`:''}</span></li>`).join(''):'<li>Ingen advarsler de sidste 12 timer.</li>';
@@ -344,10 +346,10 @@ async function show_(){
 function warn(){document.querySelectorAll('.wn').forEach(x=>x.remove());for(const x of feed)if(x.k!=='ok'){const l=$('l-'+x.r.id)?.querySelector('.hd');if(l)l.insertAdjacentHTML('afterend',`<p class="wn">Advarsel: ${K[x.k]}, anmeldt kl. ${clock(x.t)}. Ikke bekræftet.</p>`)}}
 async function say(k){
  const id=$('cs').value,r=places.find(p=>p.id===id);if(!r){$('cm').textContent='Vælg først et sted.';return}
- if(Date.now()-sent<3e4){$('cm').textContent='Vent lidt, før du sender igen.';return}
+ if(Date.now()-sent<5e3){$('cm').textContent='Vent lidt, før du sender igen.';return}
  $('cm').textContent='Sender …';
- try{const q=await fetch(CH,{method:'POST',body:JSON.stringify({v:1,f:el()?'charging':'fuel',s:id,k}),signal:AbortSignal.timeout(12000)});if(!q.ok)throw 0;sent=Date.now();$('cm').textContent=`Tak! Sendt: ${title(r)}, ${K[k]}.`;setTimeout(hear,900)}
- catch(e){$('cm').textContent='Beskeden blev ikke sendt. Prøv igen om lidt.'}
+ try{const m=await rpc('anmeld',{s:id,f:el()?'charging':'fuel',k});sent=Date.now();$('cm').textContent=`Tak! Sendt: ${title(r)}, ${K[k]}.`;take(m)}
+ catch(e){$('cm').textContent=Object.values(NEJ).includes(e.message)?e.message:'Beskeden blev ikke sendt. Prøv igen om lidt.'}
 }
 $('ck').innerHTML=Object.entries(K).map(([k,t])=>`<button type="button" data-k="${k}">${t}</button>`).join('');
 $('ck').addEventListener('click',e=>{const k=e.target.dataset.k;if(k)say(k)});$('cf').addEventListener('submit',e=>e.preventDefault());
