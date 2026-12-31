@@ -18,7 +18,7 @@ async function ask(body){
 }
 const P=(await ask('node["place"~"^(city|town|village|suburb)$"]["name"](area.d);')).map(o=>[o.lat,o.lon,o.tags.name]);
 const near=(a,b)=>{let n='',m=1/0;for(const[x,y,t]of P){const d=(x-a)**2+((y-b)*.56)**2;if(d<m){m=d;n=t}}return n};
-const keep=/^(name|brand|operator|network|access|hgv|boat|seamark:type|addr:(street|housenumber|postcode|city)|socket:.*)$/;
+const keep=/^(name|brand|operator|network|access|hgv|boat|seamark:type|opening_hours|shop|car_wash|compressed_air|toilets|capacity|addr:(street|housenumber|postcode|city)|socket:.*)$/;
 for(const[kind,file,min]of[['fuel','fuel',1200],['charging_station','charging',800]]){
   const x=await ask(`nwr["amenity"="${kind}"](area.d);`);if(x.length<min)throw Error(kind+' kun '+x.length);
   // Nærmeste adresse inden for 80 meter
