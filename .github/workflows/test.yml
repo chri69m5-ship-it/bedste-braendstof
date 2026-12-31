@@ -1,0 +1,14 @@
+name: Test besked
+on:
+  push:
+    paths: ['.github/workflows/test.yml']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          T=bedste-braendstof-test-$RANDOM$RANDOM
+          O='Origin: https://chri69m5-ship-it.github.io'
+          curl -sS -i -H "$O" -d '{"v":1,"s":"n1","k":"closed"}' https://ntfy.sh/$T | grep -iE '^HTTP|access-control|^\{' | sed 's/^/INFO /'
+          sleep 2
+          curl -sS -i -H "$O" "https://ntfy.sh/$T/json?poll=1&since=12h" | grep -iE '^HTTP|access-control|^\{' | sed 's/^/INFO /'
