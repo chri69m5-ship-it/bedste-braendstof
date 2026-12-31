@@ -40,8 +40,8 @@ li .tot{text-align:right}li .tot b{font-size:26px;display:block}.tot span{font-s
 #again,#more{margin:12px 0;max-width:320px;display:block}#reset{width:auto;margin-top:16px;padding-inline:18px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;max-width:520px}#rf{grid-column:1/-1}#rf:disabled{opacity:.6}.tabs [aria-pressed=true]{background:#00535f;color:#fff;border-color:#00535f}#mapnote{margin-top:10px;font-weight:600}#g{display:block;width:100%;height:min(60vh,460px);border:0;border-radius:8px}#box.full #g{height:100%;border-radius:0}
 #box{position:relative;margin:14px 0 36px}#map{height:min(60vh,460px);border-radius:8px;z-index:0;background:var(--soft)}
-#box button{position:absolute;z-index:1;width:auto;padding-inline:18px;border:0;box-shadow:0 2px 8px #0006}#here{top:12px;left:50%;transform:translateX(-50%);background:var(--sun);color:#08272c;white-space:nowrap}#big{bottom:28px;left:12px;background:#00535f;color:#fff}#dk{bottom:28px;right:12px;background:#fff;color:#08272c}#box.full #dk{bottom:calc(34px + env(safe-area-inset-bottom,0px))}
-#box.full{position:fixed;inset:0;margin:0;z-index:50;background:var(--bg)}#box.full #map{height:100%;border-radius:0}#box.full #here{top:calc(12px + env(safe-area-inset-top,0px))}#box.full #big{bottom:calc(34px + env(safe-area-inset-bottom,0px))}
+#box button{position:absolute;z-index:1;width:auto;padding-inline:18px;border:0;box-shadow:0 2px 8px #0006}#box #view{top:12px;left:60px;right:12px;text-align:left;background:#fff;color:#08272c;padding:9px 14px;line-height:1.3;font-size:15px}#view b{display:block;font-size:17px}#here{top:104px;left:50%;transform:translateX(-50%);background:var(--sun);color:#08272c;white-space:nowrap}#big{bottom:28px;left:12px;background:#00535f;color:#fff}#dk{bottom:28px;right:12px;background:#fff;color:#08272c}#box.full #dk{bottom:calc(34px + env(safe-area-inset-bottom,0px))}
+#box.full{position:fixed;inset:0;margin:0;z-index:50;background:var(--bg)}#box.full #map{height:100%;border-radius:0}#box.full #view{top:calc(12px + env(safe-area-inset-top,0px))}#box.full #here{top:calc(104px + env(safe-area-inset-top,0px))}#box.full .leaflet-top{top:env(safe-area-inset-top,0px)}#box.full #big{bottom:calc(34px + env(safe-area-inset-bottom,0px))}
 .leaflet-popup-content{font:16px/1.45 Barlow,sans-serif}.leaflet-popup-content a.b{display:inline-block;padding:10px 14px;margin:8px 6px 0 0;border-radius:6px;background:#00535f;color:#fff;font-weight:600;text-decoration:none}
 li.on{background:var(--soft);box-shadow:0 0 0 8px var(--soft)}li{scroll-margin-top:16px}
 li button{width:auto;margin:8px 0 0 8px;padding-inline:14px}
@@ -70,7 +70,7 @@ li details{border:1px solid var(--line);border-radius:6px;padding:0 12px}li deta
 </form></div></section>
 <main class="wrap list"><h2 id="kort">Kort</h2><p>Tryk på en pris eller en prik for at se stedet.</p>
 <div class="tabs" role="group" aria-label="Vælg kort"><button id="tP" type="button">Kort med priser</button><button id="tG" type="button">Google Maps</button><button id="rf" type="button">Opdater kort og priser</button></div><p id="mapnote"></p>
-<div id="box"><iframe id="g" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe><div id="map" role="region" aria-label="Kort over steder"></div><button id="here" type="button" hidden>Søg i dette område</button><button id="dk" type="button">Hele Danmark</button><button id="big" type="button">Stort kort</button></div>
+<div id="box"><iframe id="g" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe><div id="map" role="region" aria-label="Kort over steder"></div><button id="view" type="button" aria-live="polite" hidden></button><button id="here" type="button" hidden>Søg i dette område</button><button id="dk" type="button">Hele Danmark</button><button id="big" type="button">Stort kort</button></div>
 <h2 id="lh">Laveste pris først</h2><label class="sort">Sortér efter<select id="sort"><option value="p">Laveste pris</option><option value="t">Billigst med køretur</option><option value="d">Nærmest</option></select></label>
 <p id="stat" aria-live="polite"></p><p id="stat2"></p><button id="again" type="button" hidden>Prøv igen</button><ol id="ol"></ol><button id="more" type="button">Vis flere</button><button id="reset" type="button">Nulstil priser</button></main>
 <footer class="foot"><div class="wrap"><h2 id="om">Om siden</h2>
@@ -128,34 +128,47 @@ const nav=r=>`https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lo
 const title=r=>r.n+(r.by&&!r.n.includes(r.by)?', '+r.by:'');
 const street=r=>/\d{4} /.test(r.ad)||(r.ad&&r.ad!==r.by)?r.ad:r.by?'Ved '+r.by+' (præcis adresse mangler, se kortet)':'Adresse mangler, se kortet';
 let map,pins,marks={},top5=[],sel='';
-let dots,dotKey='';const ALL={};
+let dots,dotKey='',vis=null,labs,open=false;
+function look(){
+ const f=el()?'charging':'fuel',b=$('view');if(open)return;if(!map?._loaded||S.g||!ALL[f]){b.hidden=true;return}
+ const B=map.getBounds(),c=map.getCenter(),P=r=>mine(r.id+S.fuel)||price(r),all=ALL[f].filter(r=>(!el()||!S.fast||r.k==='l')&&(P(r)||!/[hxba]/.test(S.fuel)));
+ const inn=all.filter(r=>B.contains([r.lat,r.lon])),U=el()?'kr. pr. kWh':'kr. pr. liter';let t;
+ if(inn.length){vis=inn.reduce((x,y)=>{const p=P(x)||99,q=P(y)||99;return q<p||(q===p&&km(...pos(),y.lat,y.lon)<km(...pos(),x.lat,x.lon))?y:x});t=`${inn.length} ${inn.length===1?'sted':'steder'} på kortet. ${P(vis)?'Billigst':'Nærmest'}:`}
+ else{let m=1/0;vis=null;for(const r of all){const d=km(c.lat,c.lng,r.lat,r.lon);if(d<m){m=d;vis=r}}if(vis)t=`Ingen steder her. Nærmest, ${da(m,1)} km mod ${way(c.lat,c.lng,vis.lat,vis.lon)}:`}
+ // Når der er få steder på skærmen, får de alle deres pris på
+ labs??=L.layerGroup().addTo(map);labs.clearLayers();if(inn.length<=18)for(const r of inn){if(!P(r)||marks[r.id])continue;L.marker([r.lat,r.lon],{title:title(r),alt:title(r),icon:L.divIcon({className:'pin pr',html:`<span>${da(P(r))} ${el()?'kr./kWh':'kr./liter'}</span>`,iconSize:[106,28]})}).bindPopup(`<b>${esc(title(r))}</b><br>${esc(street(r))}<br><b>${da(P(r))} ${U}</b><br><a class="b" href="${nav(r)}">Vis vej</a>`).addTo(labs)}
+ b.hidden=!vis;if(vis)b.innerHTML=`${t}<b>${esc(title(vis))}${P(vis)?', '+da(P(vis))+' '+U:''}</b>`;
+}const ALL={};
 function every(){
  const f=el()?'charging':'fuel',k=f+S.fuel+S.fast+fuelStat+prAt;if(!map||!DB[f]||k===dotKey)return;dotKey=k;
  ALL[f]??=tidy((el()?DB[f]:mix()).map(o=>({...o,tags:{...o.tags,amenity:f}})),el());
  const cv=every.cv??=L.canvas({tolerance:9,padding:.3});dots?.remove();dots=L.layerGroup();
  for(const r of ALL[f]){if(el()&&S.fast&&r.k!=='l')continue;
   L.circleMarker([r.lat,r.lon],{renderer:cv,radius:5,weight:1.5,color:'#fff',fillColor:price(r)?'#00535f':'#5d6f72',fillOpacity:1}).bindPopup(()=>{const p=mine(r.id+S.fuel)||price(r);return`<b>${esc(title(r))}</b><br>${esc(street(r))}<br>${p?`<b>${da(p)} kr. pr. ${el()?'kWh':'liter'}</b>`:'Ingen pris'}<br><a class="b" href="${nav(r)}">Vis vej</a>`}).addTo(dots)}
- dots.addTo(map);
+ dots.addTo(map);look();
 }
 function google(r){
- const[a,b]=pos();$('g').hidden=false;$('map').hidden=true;$('dk').hidden=true;$('here').hidden=true;
+ const[a,b]=pos();$('g').hidden=false;$('view').hidden=true;$('map').hidden=true;$('dk').hidden=true;$('here').hidden=true;
  $('mapnote').textContent=r?`Viser ${title(r)}${r.p?', '+da(r.p)+(el()?' kr. pr. kWh':' kr. pr. liter'):''}. Tryk på Se på kort i listen for at vise et andet sted.`:'';
  const u=`https://www.google.com/maps?q=${r?r.lat+','+r.lon:a+','+b}&z=15&hl=da&output=embed`;if($('g').dataset.u!==u){$('g').dataset.u=u;$('g').src=u}
 }
-function tab(on){S.g=on;save();$('tG').setAttribute('aria-pressed',on);$('tP').setAttribute('aria-pressed',!on);$('mapnote').textContent='';if(on)return google(top5.find(r=>r.id===sel)||top5[0]);$('g').hidden=true;$('map').hidden=false;$('dk').hidden=false;map?.invalidateSize()}
+function tab(on){S.g=on;save();$('tG').setAttribute('aria-pressed',on);$('tP').setAttribute('aria-pressed',!on);$('mapnote').textContent='';if(on)return google(top5.find(r=>r.id===sel)||top5[0]);$('g').hidden=true;$('map').hidden=false;$('dk').hidden=false;map?.invalidateSize();look()}
 function chart(rows,a,b){
  top5=rows;if(S.g){google(rows.find(r=>r.id===sel)||rows[0]);return}if(!window.L){$('mapnote').textContent='Kortet kunne ikke hentes. Prøv Google Maps.';return}
  if(!map){
   let ok=0;map=L.map('map',{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).on('tileload',()=>{ok=1;if(!S.g)$('mapnote').textContent=''}).on('tileerror',()=>{if(!ok&&!S.g)$('mapnote').textContent='Kortbilledet kunne ikke hentes. Prøv Google Maps.'}).addTo(map);pins=L.layerGroup().addTo(map);
-  map.on('dragend',()=>{const c=map.getCenter(),q=pos();$('here').hidden=km(q[0],q[1],c.lat,c.lng)<2.5});
+  L.Popup.mergeOptions({autoPanPaddingTopLeft:[56,16],autoPanPaddingBottomRight:[16,72]});map.on('moveend',look).on('popupopen',()=>{open=true;$('view').hidden=true}).on('popupclose',()=>{open=false;setTimeout(look)});
+  map.on('dragend',()=>{const c=map.getCenter(),q=pos();$('here').hidden=km(q[0],q[1],c.lat,c.lng)<4||map.getZoom()<9||!!S.g});
  }
- every();pins.clearLayers();marks={};
+ map.closePopup();pins.clearLayers();marks={};
  rows.forEach((r,i)=>{if(i>=60)return;const big=i<5&&r.p,w=big?(i?122:136):28,h=i?28:34;
   marks[r.id]=L.marker([r.lat,r.lon],{title:title(r),alt:`${i+1}. ${title(r)}`,zIndexOffset:1000-i*10,icon:L.divIcon({className:'pin'+(big?' pr':'')+(i?'':' top')+(r.p?'':' none'),html:big?`<span>${i<3&&S.sort!=='d'?CR(i):i+1} ${da(r.p)} ${el()?'kr./kWh':'kr./liter'}</span>`:String(i+1),iconSize:[w,h]})}).bindPopup(`<b>${i+1}. ${esc(title(r))}</b><br>${esc(street(r))}<br>${r.p?`<b>${da(r.p)} kr. pr. ${el()?'kWh':'liter'}</b>, i alt ${Math.round(r.t)} kr.`:'Ingen pris'}<br><a class="b" href="${nav(r)}">Vis vej</a><a class="b" href="#" data-list="${esc(r.id)}">Se i listen</a>`).on('click',()=>pick(r.id)).addTo(pins)});
  const t=S.from==='me'?'Du er her':S.from==='map'?'Valgt sted':S.from;
  L.marker([a,b],{title:t,alt:t,zIndexOffset:2000,icon:L.divIcon({className:'me',iconSize:[20,20]})}).bindPopup(esc(t)).addTo(pins);
  const k=[a,b,S.fuel,S.fast,S.rad,places.length].join();
- if(rows.length&&$('map').dataset.k!==k){$('map').dataset.k=k;map.invalidateSize();if(S.from==='map'&&map._loaded)return;map.fitBounds([[a,b],...rows.slice(0,8).map(r=>[r.lat,r.lon])],{padding:[44,44],maxZoom:15})}
+ every();
+ if(!(rows.length&&$('map').dataset.k!==k))look();
+ if(rows.length&&$('map').dataset.k!==k){$('map').dataset.k=k;map.invalidateSize();if(S.from==='map'&&map._loaded)return;map.fitBounds([[a,b],...rows.slice(0,8).map(r=>[r.lat,r.lon])],{paddingTopLeft:[44,84],paddingBottomRight:[44,64],maxZoom:15})}
 }
 const pick=id=>{sel=id;document.querySelectorAll('#ol>li.on').forEach(x=>x.classList.remove('on'));$('l-'+id)?.classList.add('on')};
 function full(on){$('box').classList.toggle('full',on);document.body.style.overflow=on?'hidden':'';$('big').textContent=on?'Luk kort':'Stort kort';map?.invalidateSize()}
@@ -265,6 +278,9 @@ function locate(){
 }
 $('geo').addEventListener('click',locate);
 $('dk').addEventListener('click',()=>map?.fitBounds([[54.55,8.05],[57.76,15.2]]));$('more').addEventListener('click',()=>{show+=20;draw()});
+$('view').addEventListener('click',()=>{if(!vis||!map?._loaded)return;const r=vis,p=mine(r.id+S.fuel)||price(r),q=pos(),B=map.getBounds();
+ if(!B.contains([r.lat,r.lon]))map.fitBounds([[r.lat,r.lon],[map.getCenter().lat,map.getCenter().lng]],{padding:[60,110],maxZoom:14,animate:false});
+ L.popup().setLatLng([r.lat,r.lon]).setContent(`<b>${esc(title(r))}</b><br>${esc(street(r))}<br>${p?`<b>${da(p)} kr. pr. ${el()?'kWh':'liter'}</b><br>`:''}${da(km(q[0],q[1],r.lat,r.lon),1)} km fra ${S.from==='me'?'dig':S.from==='map'?'det valgte sted':S.from}<br><a class="b" href="${nav(r)}">Vis vej</a>`).openOn(map)});
 $('rf').addEventListener('click',async()=>{
  const b=$('rf');b.disabled=true;b.textContent='Opdaterer …';prAt=0;dotKey='';$('map').dataset.k='';$('g').dataset.u='';
  await Promise.all([live(),exact()]);const x=await load(el()?'charging_station':'fuel',...pos());
