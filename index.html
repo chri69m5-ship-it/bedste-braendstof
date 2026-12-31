@@ -59,7 +59,7 @@ section,main,#map,h2{scroll-margin-top:64px}details{margin-top:8px}summary{curso
 @media(max-width:620px){.hero .top{grid-template-columns:minmax(0,1fr);gap:0}.top>div:first-child{padding-block:26px 6px}}
 
 /* Udseende */
-:root{--bg:light-dark(#f3f7f6,#06212a);--card:light-dark(#fff,#0d313b);--soft:light-dark(#e6f0ef,#123c47);--line:light-dark(#c9dcdb,#24535e);--ink:light-dark(#0a2a31,#eef7f6);--mut:light-dark(#4b6a6f,#a9c6ca);--sh:light-dark(0 1px 2px #0a2a3114,0 1px 0 #ffffff0d inset),light-dark(0 8px 24px #0a2a3112,0 10px 24px #0003)}
+:root{--bg:light-dark(#f3f7f6,#06212a);--card:light-dark(#fff,#0d313b);--soft:light-dark(#e6f0ef,#123c47);--line:light-dark(#c9dcdb,#24535e);--ink:light-dark(#0a2a31,#eef7f6);--mut:light-dark(#4b6a6f,#a9c6ca);--sh:0 1px 2px light-dark(#0a2a3114,#0003),0 8px 24px light-dark(#0a2a3112,#0004)}
 h2{font-size:30px;letter-spacing:-.01em}input,select,button{border-radius:12px;min-height:46px}
 select{appearance:none;background-image:linear-gradient(45deg,#0000 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,#0000 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px;text-overflow:ellipsis}
 #bar{background:#073640;box-shadow:0 1px 0 #ffffff14}#menu{background:#073640;border-radius:0 0 18px 18px}
@@ -76,8 +76,8 @@ summary{list-style:none;display:flex;justify-content:space-between;align-items:c
 .tabs{background:var(--soft);border-radius:14px;padding:4px;gap:4px}.tabs button{border:0;background:none;border-radius:11px}.tabs [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0003}
 #map,#g{border-radius:20px}#box{border-radius:20px;box-shadow:var(--sh)}#box button{border-radius:14px}#box.full{border-radius:0}
 .sort{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;max-width:380px}.sort select{background-color:var(--card)}#stat{color:var(--mut);font-weight:500;font-size:15px}
-ol{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:start}
-ol>li{background:var(--card);border-radius:20px;padding:16px 16px 6px;margin:0;box-shadow:var(--sh)}ol>li.m1{--m:#ffd21f}ol>li.m2{--m:#c9d1d6}ol>li.m3{--m:#cd7f3f}ol>li:is(.m1,.m2,.m3){box-shadow:0 0 0 2px var(--m),var(--sh)}ol>li:is(.m1,.m2,.m3) .nr{background:var(--m);color:#08272c}.pin.p2{background:#c9d1d6;color:#08272c}.pin.p3{background:#cd7f3f;color:#08272c}.pin.p2 .cr{fill:#fff}.pin.p3 .cr{fill:#f0b27e}ol>li.on{box-shadow:0 0 0 3px #3b8cff,var(--sh)!important}
+ol{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:start}
+ol>li{background:var(--card);border-radius:20px;padding:16px 16px 6px;margin:0;box-shadow:var(--sh)}ol>li.m1{--m:#ffd21f}ol>li.m2{--m:#c9d1d6}ol>li.m3{--m:#cd7f3f}ol>li:is(.m1,.m2,.m3){box-shadow:0 0 0 3px var(--m),var(--sh)}ol>li:is(.m1,.m2,.m3) .go{background:var(--m);color:#08272c}ol>li:is(.m1,.m2,.m3) .nr{background:var(--m);color:#08272c}.pin.p2{background:#c9d1d6;color:#08272c;font-size:16px}.pin.p3{background:#cd7f3f;color:#08272c;font-size:16px}.pin.p2 .cr{fill:#fff}.pin.p3 .cr{fill:#f0b27e}ol>li.on{box-shadow:0 0 0 3px #3b8cff,var(--sh)!important}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;margin:0}li .n{font-size:20px;line-height:1.2;padding-left:40px;text-indent:-40px}.nr{text-indent:0;margin-right:10px}.cr{margin-left:6px}li .cr{text-indent:0}
 .kr{font-size:30px;text-align:right;font-variant-numeric:tabular-nums}.hd .kr{padding-top:1px;line-height:1}.kr small{display:block;margin-top:3px;font:500 13px/1.3 Barlow,sans-serif;color:var(--mut)}
 .where{margin:6px 0 0 40px;font-size:16px}.dr{margin-left:40px;color:var(--mut);font-size:15px}.hd+.wn{margin:10px 0 16px!important}
@@ -214,7 +214,7 @@ function chart(rows,a,b){
   map.on('dragend',()=>{const c=map.getCenter(),q=pos();$('here').hidden=km(q[0],q[1],c.lat,c.lng)<4||map.getZoom()<9||!!S.g});
  }
  map.closePopup();pins.clearLayers();marks={};
- rows.forEach((r,i)=>{if(i>=60)return;const big=i<5&&r.p,w=big?(i?122:136):28,h=i?28:34;
+ rows.forEach((r,i)=>{if(i>=60)return;const big=i<5&&r.p,md=i<3&&S.sort!=='d',w=big?(md?136:122):28,h=big&&md?34:28;
   marks[r.id]=L.marker([r.lat,r.lon],{title:title(r),alt:`${i+1}. ${title(r)}`,zIndexOffset:1000-i*10,icon:L.divIcon({className:'pin'+(big?' pr':'')+(S.sort==='d'||i>2?'':[' top',' p2',' p3'][i])+(r.p?'':' none'),html:big?`<span>${i<3&&S.sort!=='d'?CR(i):i+1} ${da(r.p)} ${el()?'kr./kWh':'kr./liter'}</span>`:String(i+1),iconSize:[w,h]})}).bindPopup(`<b>${i+1}. ${esc(title(r))}</b><br>${esc(street(r))}<br>${r.p?`<b>${da(r.p)} kr. pr. ${el()?'kWh':'liter'}</b>, i alt ${Math.round(r.t)} kr.`:'Ingen pris'}<br><a class="b" href="${nav(r)}">Vis vej</a><a class="b" href="#" data-list="${esc(r.id)}">Se i listen</a>`).on('click',()=>pick(r.id)).addTo(pins)});
  const t=S.from==='me'?'Du er her':S.from==='map'?'Valgt sted':S.from;
  L.marker([a,b],{title:t,alt:t,zIndexOffset:2000,icon:L.divIcon({className:'me',iconSize:[20,20]})}).bindPopup(esc(t)).addTo(pins);
