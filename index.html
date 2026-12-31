@@ -21,20 +21,20 @@ button{cursor:pointer;font-weight:600}
 .hero{background:var(--petrol);color:#fff;overflow:hidden}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
 .top>div:first-child{padding-block:40px 48px}
-h1{font-size:clamp(36px,6vw,52px);margin-bottom:12px}
+h1{font-size:clamp(32px,5vw,46px);margin-bottom:4px}
 #geo{background:var(--sun);color:#08272c;border:0;margin-top:18px;min-height:52px;font-size:18px}
 .sign{background:var(--sun);color:#08272c;border-radius:12px 12px 0 0;padding:22px 24px 30px;box-shadow:inset -12px 0 0 #e0b400;margin-top:20px}
 .sign p{font-weight:600}.sign .name{font-size:28px;overflow-wrap:anywhere}
 .sign .price{display:block;background:#08272c;color:var(--sun);font-size:clamp(56px,10vw,96px);padding:8px 16px 12px;border-radius:6px;margin:14px 12px 14px 0;font-variant-numeric:tabular-nums}
 .sign small{font-size:20px}
 .set{background:var(--soft);padding-block:24px}
-.set form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.set form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .set label,li label{font-weight:600;font-size:15px;display:grid;gap:4px}
 .set .chk{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:22px;min-height:22px;accent-color:#00535f}
 .list{padding-block:40px}.list>p{margin:8px 0 14px;max-width:65ch}#stat{font-weight:600}
 ol{list-style:none;margin:0;padding:0}
-li{padding:20px 0;border-top:1px solid var(--line)}
-li:first-child{border-top:4px solid var(--sun)}
+ol>li{background:var(--soft);border-radius:10px;padding:16px;margin-bottom:12px}
+ol>li:first-child{box-shadow:inset 0 0 0 3px var(--sun)}
 li .n{font-size:23px;overflow-wrap:anywhere}li a{color:inherit;display:inline-block;padding:8px 0}
 li .tot{text-align:right}li .tot b{font-size:26px;display:block}.tot span{font-size:15px}
 #again,#more{margin:12px 0;max-width:320px;display:block}#reset{width:auto;margin-top:16px;padding-inline:18px}
@@ -43,51 +43,54 @@ li .tot{text-align:right}li .tot b{font-size:26px;display:block}.tot span{font-s
 #box button{position:absolute;z-index:1;width:auto;padding-inline:18px;border:0;box-shadow:0 2px 8px #0006}#box #rf,#box #mig{left:12px;top:88px;width:44px;height:44px;padding:0;background:#fff;color:#08272c;display:grid;place-items:center}#box #mig{top:140px}#rf svg,#mig svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#rf:disabled svg{animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}#box.full #rf{top:calc(88px + env(safe-area-inset-top,0px))}#box.full #mig{top:calc(140px + env(safe-area-inset-top,0px))}#box #view{top:12px;left:60px;right:12px;text-align:left;background:#fff;color:#08272c;padding:9px 14px;line-height:1.3;font-size:15px}#view b{display:block;font-size:17px}#here{top:104px;left:50%;transform:translateX(-50%);background:var(--sun);color:#08272c;white-space:nowrap}#big{bottom:28px;left:12px;background:#00535f;color:#fff}#dk{bottom:28px;right:12px;background:#fff;color:#08272c}#box.full #dk{bottom:calc(34px + env(safe-area-inset-bottom,0px))}
 #box.full{position:fixed;inset:0;margin:0;z-index:50;background:var(--bg)}#box.full #map{height:100%;border-radius:0}#box.full #view{top:calc(12px + env(safe-area-inset-top,0px))}#box.full #here{top:calc(104px + env(safe-area-inset-top,0px))}#box.full .leaflet-top{top:env(safe-area-inset-top,0px)}#box.full #big{bottom:calc(34px + env(safe-area-inset-bottom,0px))}
 .leaflet-popup-content{font:16px/1.45 Barlow,sans-serif}.leaflet-popup-content a.b{display:inline-block;padding:10px 14px;margin:8px 6px 0 0;border-radius:6px;background:#00535f;color:#fff;font-weight:600;text-decoration:none}
-li.on{background:var(--soft);box-shadow:0 0 0 8px var(--soft)}li{scroll-margin-top:16px}
+ol>li.on{box-shadow:inset 0 0 0 3px #1a73e8}li{scroll-margin-top:16px}
 li button{width:auto;margin:8px 0 0 8px;padding-inline:14px}
 .pin{display:grid;place-items:center;border-radius:50%;background:#00535f;color:#fff;border:2px solid #fff;font:700 14px/1 Barlow,sans-serif;box-shadow:0 1px 4px #0008}.pin.pr{border-radius:18px;font-size:13px;white-space:nowrap}.pin.top{background:var(--sun);color:#08272c;font-size:16px}.pin.none{background:#5d6f72}
 .me{border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px #1a73e8}
 .nr{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:15px;background:var(--petrol);color:#fff;font-size:17px;margin-right:8px;vertical-align:2px}li:first-child .nr{background:var(--sun);color:#08272c}
 .c1{--k:#f5b301}.c2{--k:#cdd5da}.c3{--k:#c9793a}.cr{height:20px;width:27px;margin-left:8px;fill:var(--k,#f5b301);stroke:#08272c;stroke-width:1.2;stroke-linejoin:round;vertical-align:-1px}.pin .cr{margin:0;height:14px;width:19px;vertical-align:-2px}.best{display:flex;align-items:center;gap:8px;margin-bottom:8px}.best .cr{margin:0;height:28px;width:37px;fill:#fff3b8}
-li details{border:1px solid var(--line);border-radius:6px;padding:0 12px}li details[open]{padding-bottom:12px}#menu{position:sticky;top:0;z-index:20;background:#003f49;display:flex;overflow-x:auto}#menu a{flex:1 0 auto;text-align:center;color:#fff;text-decoration:none;font-weight:600;padding:12px 14px}section,main,#map,h2{scroll-margin-top:56px}details{margin-top:8px}summary{cursor:pointer;font-weight:600;padding:10px 0}details ul{margin:0 0 6px;padding-left:20px;list-style:disc}#ol details li{display:list-item;padding:2px 0;border:0}
-.set details{grid-column:1/-1;margin:0}.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px}.src{opacity:.85}.tl{font-weight:600}.sort{display:grid;gap:4px;font-weight:600;font-size:15px;max-width:320px;margin:14px 0}.kr{font-size:30px;margin-top:10px}.kr small{font-size:19px}.kr+p{font-size:15px}details input{max-width:160px}.trip{margin-top:10px}.drive{margin-top:8px;background:var(--soft);border-radius:6px;padding:10px 12px}.where{font-weight:600}li a.go,.sign a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;border-radius:6px;padding:0 18px;margin-top:8px;background:#00535f;color:#fff}.sign a{background:#08272c;margin-top:12px}
-.chat{padding-block:0 48px}.chat p{margin-top:10px;max-width:65ch}#chatb{background:#00535f;color:#fff;border:0;max-width:320px;margin-top:14px}.chat a{color:inherit}
+li details{margin:0}li details p{margin:4px 0 8px}li summary{border-top:1px solid var(--line)}li details[open]{padding-bottom:10px}#bar{position:sticky;top:0;z-index:20;background:#003f49;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:4px max(16px,4vw)}#bar a{color:#fff;text-decoration:none;font:800 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;padding:12px 0}#mb{width:auto;background:none;color:#fff;border:0;display:flex;align-items:center;gap:8px;padding:6px 0}#mb svg{width:26px;height:26px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#menu{position:fixed;top:52px;left:0;right:0;z-index:19;background:#003f49;padding:4px max(16px,4vw) 14px;box-shadow:0 12px 24px #0006}#menu a{display:block;color:#fff;text-decoration:none;font-weight:600;font-size:18px;padding:13px 0;border-top:1px solid #ffffff2b}
+section,main,#map,h2{scroll-margin-top:64px}details{margin-top:8px}summary{cursor:pointer;font-weight:600;padding:10px 0}details ul{margin:0 0 6px;padding-left:20px;list-style:disc}#ol details li{display:list-item;padding:2px 0;border:0}
+.set details{grid-column:1/-1;margin:0}.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px}.src{opacity:.85}.tl{font-weight:600}.sort{display:grid;gap:4px;font-weight:600;font-size:15px;max-width:320px;margin:14px 0}.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:6px}.kr{font-size:27px}.kr small{font-size:17px}.bt{display:flex;gap:8px;margin:12px 0}.bt .go,.bt button{margin:0!important}details input{max-width:160px}.trip{margin-top:10px}.drive{margin-top:8px;background:var(--soft);border-radius:6px;padding:10px 12px}.where{font-weight:600}li a.go,.sign a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;border-radius:6px;padding:0 18px;margin-top:8px;background:#00535f;color:#fff}.sign a{background:#08272c;margin-top:12px}
+.chat{padding-block:0 48px}.chat p{margin-top:10px;max-width:65ch}#cf{display:grid;gap:14px;margin-top:14px}#cf label,#cf legend{font-weight:600;font-size:15px}#cf fieldset{border:0;padding:0;margin:0}#ck{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}#ck button{width:auto;padding-inline:14px}#cm{font-weight:600;min-height:1.5em}#feed{list-style:none;padding:0;margin:10px 0}#feed li{background:var(--soft);border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.tag{background:#b3261e;color:#fff;border-radius:6px;padding:1px 9px;font-weight:600;font-size:15px}.tag.ok{background:#1d6b3a}.wn{background:#b3261e;color:#fff;font-weight:600;border-radius:6px;padding:8px 12px;margin:4px 0 8px!important}.chat a{color:inherit}
 .foot{background:var(--petrol);color:#fff;padding-block:40px}.foot p{max-width:68ch;margin-top:12px}.foot a{color:var(--sun)}
 @media(max-width:700px){.set form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.top{grid-template-columns:minmax(0,1fr);gap:0}.top>div:first-child{padding-block:26px 6px}}
 </style></head><body>
-<nav id="menu" aria-label="Menu"><a href="#top">Billigst</a><a href="#valg">Vælg</a><a href="#kort">Kort</a><a href="#lh">Priser</a><a href="#chat">Chat</a><a href="#om">Om</a></nav>
-<header class="hero" id="top"><div class="wrap top"><div><h1>Bedste brændstof</h1><p>Se, hvor det er billigst at tanke eller lade nær dig.</p><button id="geo" type="button">Brug min placering</button></div>
+<div id="bar"><a href="#top">Bedste brændstof</a><button id="mb" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></div>
+<nav id="menu" aria-label="Menu" hidden><a href="#top">Billigst lige nu</a><a href="#valg">Vælg sted og brændstof</a><a href="#kort">Kort</a><a href="#lh">Alle priser</a><a href="#chat">Chat og advarsler</a><a href="#om">Om siden</a></nav>
+<header class="hero" id="top"><div class="wrap top"><div><h1>Find den laveste pris nær dig</h1><button id="geo" type="button">Brug min placering</button></div>
 <div class="sign" aria-live="polite"><p class="best" id="crown" hidden><svg class="cr" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 16 1 4l6 5 5-8 5 8 6-5-1 12z"/></svg><span id="ct"></span></p><p class="num name" id="bName">Finder steder …</p><p id="bAddr"></p><span class="num price" id="bPrice">–</span><p id="bWhy"></p><a id="bGo" hidden>Vis vej</a></div></div></header>
 <section class="set" id="valg"><div class="wrap"><form id="f">
 <label>Hvor er du?<select id="from"></select></label>
 <label>Brændstof<select id="fuel"><option value="p">Blyfri 95</option><option value="h">Premium benzin (98/100)</option><option value="d">Diesel</option><option value="x">Premium diesel</option><option value="b">Biodiesel (BIO100)</option><option value="a">AdBlue</option><option value="e">El (opladning)</option></select></label>
-<label>Afstand<select id="rad"><option value="10">Op til 10 km</option><option value="25">Op til 25 km</option><option value="50">Op til 50 km</option><option value="999">Hele Danmark</option></select></label>
 <label class="chk" id="fastL" hidden><input id="fast" type="checkbox">Vis kun lynladere</label>
-<details id="car"><summary>Din bil: antal liter og forbrug</summary><div class="cg"><label><span id="lAmt">Antal liter</span><input id="amt" type="number" min="1" max="200" inputmode="decimal"></label>
+<details id="car"><summary>Flere valg</summary><div class="cg"><label>Afstand<select id="rad"><option value="10">Op til 10 km</option><option value="25">Op til 25 km</option><option value="50">Op til 50 km</option><option value="999">Hele Danmark</option></select></label><label><span id="lAmt">Antal liter</span><input id="amt" type="number" min="1" max="200" inputmode="decimal"></label>
 <label><span id="lEco">Bilens km pr. liter</span><input id="eco" type="number" min="1" max="50" step="0.1" inputmode="decimal"></label>
 <label class="chk"><input id="pass" type="checkbox">Jeg kører alligevel forbi, så regn ikke køreturen med</label>
 </div></details>
 </form></div></section>
-<main class="wrap list"><h2 id="kort">Kort</h2><p>Tryk på en pris eller en prik for at se stedet.</p>
+<main class="wrap list"><h2 id="kort">Kort</h2>
 <div class="tabs" role="group" aria-label="Vælg kort"><button id="tP" type="button">Kort med priser</button><button id="tG" type="button">Google Maps</button></div><p id="mapnote"></p>
 <div id="box"><iframe id="g" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe><div id="map" role="region" aria-label="Kort over steder"></div><button id="rf" type="button" aria-label="Opdater kort og priser" title="Opdater"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 3v5h-5"/></svg></button><button id="mig" type="button" aria-label="Vis min placering" title="Min placering"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="view" type="button" aria-live="polite" hidden></button><button id="here" type="button" hidden>Søg i dette område</button><button id="dk" type="button">Hele Danmark</button><button id="big" type="button">Stort kort</button></div>
 <h2 id="lh">Laveste pris først</h2><label class="sort">Sortér efter<select id="sort"><option value="p">Laveste pris</option><option value="t">Billigst med køretur</option><option value="d">Nærmest</option></select></label>
-<p id="stat" aria-live="polite"></p><p id="stat2"></p><button id="again" type="button" hidden>Prøv igen</button><ol id="ol"></ol><button id="more" type="button">Vis flere</button><button id="reset" type="button">Nulstil priser</button></main>
-<section class="wrap chat"><h2 id="chat">Chat</h2><p>Advar andre om lukkede stationer, defekte standere, kø eller forkerte priser. Skriv, hvilken station og by det gælder.</p>
-<p><b>Er det en nødsituation, så ring <a href="tel:112">112</a>.</b></p>
-<button id="chatb" type="button">Åbn chatten</button><p id="chatn">Alle kan læse med. Du skal bruge en gratis GitHub-konto for at skrive. Beskeder er offentlige, så skriv ikke private oplysninger.</p><div class="giscus"></div>
-<p><a href="https://github.com/chri69m5-ship-it/bedste-braendstof/discussions/2">Åbn chatten på GitHub</a></p></section>
-<footer class="foot"><div class="wrap"><h2 id="om">Om siden</h2>
+<p id="stat" aria-live="polite"></p><p id="stat2"></p><button id="again" type="button" hidden>Prøv igen</button><ol id="ol"></ol><button id="more" type="button">Vis flere</button><button id="reset" type="button" hidden>Slet mine egne priser</button></main>
+<section class="wrap chat"><h2 id="chat">Chat og advarsler</h2>
+<form id="cf"><label>Hvor?<select id="cs"></select></label><fieldset><legend>Hvad sker der?</legend><div id="ck"></div></fieldset></form>
+<p id="cm" aria-live="polite"></p>
+<ul id="feed"></ul>
+<p class="src">Ingen login. Beskeder er ikke bekræftet og forsvinder efter 12 timer. Er det en nødsituation, så ring <a href="tel:112">112</a>.</p></section>
+<footer class="foot"><div class="wrap"><h2 id="om">Om siden</h2><p>Priserne kommer fra kæderne selv og BenzinSignal. Elpriser er vejledende. Tjek altid prisen på stationen.</p><details><summary>Kilder, priser og privatliv</summary>
 <p>OK, Shell og OIL!: Prisen på hver enkelt station hentes hver time fra kædernes egne offentlige prislister. Andre kæder: Vi viser kædens gennemsnitlige listepris fra <a href="https://benzinsignal.dk/data">BenzinSignal</a>, så stationen kan have en anden pris. Rabatter med app og kort er ikke med.</p>
 <p>El: Priserne er vejledende priser uden abonnement, slået op den 31. december 2026. De opdateres ikke automatisk, og de kan ændre sig fra time til time. Tjek altid prisen i operatørens app eller på laderen.</p>
 <p>Steder kommer fra <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-bidragydere</a>. Nogle kan mangle eller være lukket.</p>
 <p>Afstande er skøn: luftlinje plus 30 %. Retningen er i luftlinje, og køreturen regnes frem og tilbage. Ved fjorde og øer kan turen være meget længere.</p>
 <p>Din placering: Siden bruger den kun, når du trykker på knappen, og listen over steder findes på din egen telefon. Kortet hentes fra OpenStreetMap, som derfor kan se, hvilket område du kigger på. Hvis vores liste ikke kan hentes, sendes din placering afrundet til cirka 1 km til søgetjenesten Overpass. Vi gemmer ikke din placering på en server.</p>
-<p>Chatten hentes først, når du åbner den. Den kører på GitHub gennem tjenesten giscus, som så modtager din IP-adresse. Dine beskeder ligger på GitHub, hvor du selv kan slette dem.</p>
+<p>Chat og advarsler går gennem tjenesten ntfy.sh, som modtager din IP-adresse, når du bruger siden. Beskederne er faste valg uden fri tekst og slettes efter 12 timer.</p>
 <p>Google Maps hentes først, når du selv vælger det. Så modtager Google din IP-adresse og stedet, du ser på, og kan sætte cookies. Dit valg huskes, indtil du skifter tilbage.</p>
 <p>Oplysninger om butik, bilvask og åbningstid kommer fra OpenStreetMap og kan være forældede.</p>
-<p>Adresser med "Ca." er den nærmeste adresse i kortdata. Listen over steder opdateres hver uge.</p></div></footer>
+<p>Adresser med "Ca." er den nærmeste adresse i kortdata. Listen over steder opdateres hver uge.</p></details></div></footer>
 <script src="leaflet.js"></script>
 <script>{
 const $=i=>document.getElementById(i),KEY='braendstof2';
@@ -127,7 +130,7 @@ const DISH={ck:['Circle K',['Classic Beef Burger','Crispy Chicken Burger','Chees
  q8:['Q8',['Flæskestegsburger, 49 kr.','Cheeseburger, 49 kr.','Fransk hotdog, 40 kr.','Chili bagel med kylling, 54 kr.','Kartoffelstykke, 26 kr.'],'https://wolt.com/da/dnk/copenhagen/brand/q8','Se Q8-menuer på Wolt','Eksempler med priser fra enkelte Q8-stationer på Wolt, 31. december 2026.']};
 const food=r=>{const i=r.info||{},d=i.ck?DISH.ck:i.q8?DISH.q8:null;if(!i.food)return'';const g=`https://www.google.com/search?q=${encodeURIComponent(title(r)+' tankstation mad menu')}`;
  return`<details class="menu"><summary>Madmenu</summary>${d?`<ul>${d[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="src">${d[4]} Udvalg og priser kan være anderledes på denne station.</p><a href="${d[2]}">${d[3]}</a><br>`:'<p>Vi har ikke menuen for denne station.</p>'}<a href="${g}">Søg efter menu på netop denne station</a></details>`};
-const more=(r,fix)=>{const i=r.info||{o:[]};return`${food(r)}<details><summary>Åbningstid og mere</summary>${i.o.length?`<ul>${i.o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p>Vi har ingen oplysninger om åbningstid endnu.</p>'}${fix}</details>`};
+const more=(r,top,fix)=>{const i=r.info||{o:[]};return`<details><summary>Mere om stedet</summary>${top}${i.o.length?`<ul>${i.o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${fix}</details>`};
 const R=['nord','nordøst','øst','sydøst','syd','sydvest','vest','nordvest'];
 const way=(a,b,c,d)=>R[Math.round((Math.atan2((d-b)*Math.cos(a*Math.PI/180),c-a)*180/Math.PI+360)/45)%8];
 const nav=r=>`https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
@@ -179,7 +182,7 @@ function chart(rows,a,b){
 const pick=id=>{sel=id;document.querySelectorAll('#ol>li.on').forEach(x=>x.classList.remove('on'));$('l-'+id)?.classList.add('on')};
 function full(on){$('box').classList.toggle('full',on);document.body.style.overflow=on?'hidden':'';$('big').textContent=on?'Luk kort':'Stort kort';map?.invalidateSize()}
 function draw(){
- if(!el())note();
+ if(!el())note();$('reset').hidden=!Object.keys(S.own).some(k=>mine(k));
  const[a,b]=pos(),e=el(),A=+(e?S.kwh:S.litres)||40,E=+(e?S.kmk:S.kml)||(e?6:16),u=e?'kWh':'liter',U=e?'kWh':'l';
  const base=S.fuel==='a'?C[0][3]:0;
  let rows=places.filter(p=>!e||!S.fast||p.k==='l').map(s=>{const own=mine(s.id+S.fuel),p=own||price(s),d=km(a,b,s.lat,s.lon),trip=p&&!S.pass?2*d/E*(base||p):0;return{...s,own,p,d,trip,t:p?p*A+trip:Infinity}});
@@ -189,9 +192,10 @@ function draw(){
  const w=rows[0],pr=rows.filter(r=>r.p),z=Math.max(...pr.map(r=>r.t)),UP=e?'kr. pr. kWh':'kr. pr. liter',top=S.sort!=='d';
  $('crown').hidden=!(w&&w.p&&top);$('ct').textContent=S.sort==='t'?'Billigst med køretur':'Laveste pris';$('bName').textContent=w?title(w):$('again').hidden?(rare?'Ingen pris nær dig':'Ingen steder fundet'):'Kunne ikke hente steder';$('bAddr').textContent=w?street(w):'';$('bGo').hidden=!w;if(w)$('bGo').href=nav(w);
  const from=S.from==='me'&&me?'dig':S.from==='map'?'det valgte sted':S.from+' centrum',far=r=>r.d<.3?`Lige ved ${from}`:`${da(r.d,1)} km ${way(a,b,r.lat,r.lon)} for ${from}`;chart(rows,a,b);
+ {const c=$('cs'),v=c.value;c.innerHTML=[...places].sort((x,y)=>km(a,b,x.lat,x.lon)-km(a,b,y.lat,y.lon)).slice(0,60).map(p=>`<option value="${esc(p.id)}">${esc(title(p))}${p.ad?' – '+esc(p.ad.replace(/^Ca\. /,'').split(',')[0]):''}</option>`).join('');if(v)c.value=v;if(!c.value)c.selectedIndex=0}setTimeout(warn);
  $('bPrice').innerHTML=w&&w.p?`${da(w.p)} <small>${UP}</small>`:'–';
- $('bWhy').textContent=w&&w.p?`I alt ${Math.round(w.t)} kr. for ${String(A).replace('.',',')} ${u}${S.pass?'':' inkl. køreturen'}. ${far(w)}. Du kører ${da(2*w.d,1)} km frem og tilbage.${pr.length>1?` Op til ${Math.round(z-w.t)} kr. at spare.`:''}`:w?'Skriv en pris nedenfor for at sammenligne.':rare?'Vælg en større afstand, for eksempel Hele Danmark.':'';
- $('ol').innerHTML=rows.map((r,i)=>`<li id="l-${esc(r.id)}"><div class="i"><p class="num n"><span class="nr">${i+1}</span>${esc(title(r))}${i<3&&r.p&&top?CR(i):''}</p><p>${esc(street(r))}</p><p class="num kr">${r.p?`${da(r.p)} <small>${UP}</small>`:'Ingen pris'}</p><p class="src">${r.p?(e?'Vejledende pris':r.own?'Din egen pris':r.q?'Stationens egen pris':'Kædens gennemsnit. Prisen kan være anderledes på stationen.'):''}</p><p class="where">${esc(far(r))}${e?' · '+(r.k==='l'?'Lynlader':r.k==='n'?'Normal lader':'Ladetype ukendt'):''}</p><a class="go" href="${nav(r)}">Vis vej</a><button type="button" data-map="${esc(r.id)}">Se på kort</button><p class="trip">${r.p?`<span class="tl">I alt ${Math.round(r.t)} kr.</span> for ${String(A).replace('.',',')} ${u}${S.pass?'':' og køreturen'}`:''}</p><p class="drive"><b>Du kører ${da(2*r.d,1)} km</b> frem og tilbage (${da(r.d,1)} km hver vej).${r.p?`<br>Det bruger ca. ${da(2*r.d/E,1)} ${u} ${S.fuel==='a'?'diesel':e?'strøm':'brændstof'} og koster ${Math.round(2*r.d/E*(e?r.p:base||r.p))} kr.`:''}</p>${more(r,`<p class="fix"><label>Er prisen forkert? Skriv den rigtige (${UP}). Den gemmes kun hos dig i 24 timer.<input id="p-${esc(r.id)}" data-id="${esc(r.id)}" type="number" step="0.01" min="0.1" max="50" inputmode="decimal" placeholder="Skriv pris" value="${r.p?kr(r.p):''}"></label></p>`)}</div></li>`).join('');
+ $('bWhy').textContent=w&&w.p?`${far(w)}. Du kører ${da(2*w.d,1)} km frem og tilbage.`:w?'Skriv en pris nedenfor for at sammenligne.':rare?'Vælg en større afstand, for eksempel Hele Danmark.':'';
+ $('ol').innerHTML=rows.map((r,i)=>`<li id="l-${esc(r.id)}"><div class="i"><div class="hd"><p class="num n"><span class="nr">${i+1}</span>${esc(title(r))}${i<3&&r.p&&top?CR(i):''}</p><p class="num kr">${r.p?`${da(r.p)} <small>${UP}</small>`:'Ingen pris'}</p></div><p class="where">${esc(far(r))}${e?' · '+(r.k==='l'?'Lynlader':r.k==='n'?'Normal lader':'Ladetype ukendt'):''}</p><p>Du kører ${da(2*r.d,1)} km frem og tilbage${r.p?` (${da(2*r.d/E,1)} ${u}, ${Math.round(2*r.d/E*(e?r.p:base||r.p))} kr.)`:''}</p><p class="bt"><a class="go" href="${nav(r)}">Vis vej</a><button type="button" data-map="${esc(r.id)}">Se på kort</button><button type="button" data-rep="${esc(r.id)}">Meld</button></p>${food(r)}${more(r,`<p>${esc(street(r))}</p>${r.p?`<p>I alt ${Math.round(r.t)} kr. for ${String(A).replace('.',',')} ${u}${S.pass?'':' og køreturen'}</p><p>${e?'Vejledende pris':r.own?'Din egen pris':r.q?'Stationens egen pris':'Gennemsnit for kæden. Prisen kan være anderledes på stationen.'}</p>`:''}`,`<p class="fix"><label>Forkert pris? Skriv den rigtige (${UP}). Den gemmes kun hos dig i 24 timer.<input id="p-${esc(r.id)}" data-id="${esc(r.id)}" type="number" step="0.01" min="0.1" max="50" inputmode="decimal" placeholder="Skriv pris" value="${r.p?kr(r.p):''}"></label></p>`)}</div></li>`).join('');
 }
 // Grov sortering, så steder i Sverige og Tyskland ikke kommer med
 const dk=(a,o)=>!((a>55.28&&o>12.685&&o<14.6)||(a>56.13&&o>12.4)||a<54.55||(o<9.9&&a<(o<9.2?54.895:54.805)));
@@ -285,13 +289,35 @@ function locate(){
 $('geo').addEventListener('click',locate);
 $('dk').addEventListener('click',()=>map?.fitBounds([[54.55,8.05],[57.76,15.2]]));$('more').addEventListener('click',()=>{show+=20;draw()});
 $('mig').addEventListener('click',()=>{if(S.g)tab(false);if(me&&S.from==='me'&&map?._loaded){map.closePopup();map.setView(me,13)}else{$('map').dataset.k='';locate()}});
-function chat(){
- if($('gs'))return;S.chat=true;save();$('chatb').hidden=true;const x=document.createElement('script');x.id='gs';x.src='https://giscus.app/client.js';x.async=true;x.crossOrigin='anonymous';
- const d={repo:'chri69m5-ship-it/bedste-braendstof',repoId:'R_kgDOWojZTg',category:'Announcements',categoryId:'DIC_kwDOWojZTs4DO0GL',mapping:'number',term:'2',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'top',theme:'preferred_color_scheme',lang:'da'};for(const k in d)x.dataset[k]=d[k];
- x.onerror=()=>{$('chatn').textContent='Chatten kunne ikke hentes. Brug linket herunder.'};document.querySelector('.chat').append(x);
+// Advarsler: faste beskeder uden fri tekst, så ingen kan skrive grimme ting eller private oplysninger
+const K={closed:'Lukket',empty:'Udsolgt',pump:'Stander virker ikke',queue:'Lang kø',price:'Forkert pris',pay:'Betaling virker ikke',ok:'Alt virker'},CH='https://ntfy.sh/bedste-braendstof-dk-7f3q9x';
+let feed=[],sent=0;const clock=t=>new Date(t*1000).toLocaleString('da-DK',{timeZone:'Europe/Copenhagen',hour:'2-digit',minute:'2-digit'});
+async function book(f){const k=f==='charging'?'charging_station':'fuel';if(!DB[f])try{DB[f]=await(await fetch(`data/${f}.json`)).json()}catch(e){return[]}if(f==='fuel')await exact();return ALL[f]??=tidy((f==='charging'?DB[f]:mix()).map(o=>({...o,tags:{...o.tags,amenity:k}})),f==='charging')}
+async function hear(){
+ try{
+  const q=await fetch(CH+'/json?poll=1&since=12h',{signal:AbortSignal.timeout(10000)});if(!q.ok)throw 0;const out=new Map(),B={};
+  for(const l of(await q.text()).split('\n').slice(-400)){let m,d;try{m=JSON.parse(l);if(m.event!=='message')continue;d=JSON.parse(m.message)}catch(e){continue}
+   if(d?.v!==1||!Object.hasOwn(K,d.k)||typeof d.s!=='string'||!/^(fuel|charging)$/.test(d.f))continue;
+   const r=(B[d.f]??=await book(d.f)).find(r=>r.id===d.s);if(!r)continue;
+   if(d.k==='ok')for(const k of out.keys())if(k.startsWith(d.s+'|'))out.delete(k);
+   const k=d.s+'|'+d.k,o=out.get(k);out.delete(k);out.set(k,{r,k:d.k,t:m.time,n:(o?.n||0)+1})}
+  feed=[...out.values()].reverse();
+ }catch(e){if(!feed.length)$('feed').innerHTML='<li>Beskederne kunne ikke hentes lige nu.</li>';return}
+ const[a,b]=pos();$('feed').innerHTML=feed.length?feed.slice(0,30).map(x=>`<li><b>${esc(title(x.r))}</b><span class="tag ${x.k}">${K[x.k]}</span><span>kl. ${clock(x.t)}, ${da(km(a,b,x.r.lat,x.r.lon),1)} km væk${x.n>1?`, meldt ${x.n} gange`:''}</span></li>`).join(''):'<li>Ingen advarsler de sidste 12 timer.</li>';
+ warn();
 }
-addEventListener('message',e=>{if(e.origin==='https://giscus.app'&&e.data?.giscus?.error)$('chatn').textContent='Chatten kunne ikke åbnes her. Brug linket herunder.'});
-$('chatb').addEventListener('click',chat);if(S.chat)chat();
+function warn(){document.querySelectorAll('.wn').forEach(x=>x.remove());for(const x of feed)if(x.k!=='ok'){const l=$('l-'+x.r.id)?.querySelector('.hd');if(l)l.insertAdjacentHTML('afterend',`<p class="wn">Advarsel: ${K[x.k]}, meldt kl. ${clock(x.t)}. Ikke bekræftet.</p>`)}}
+async function say(k){
+ const id=$('cs').value,r=places.find(p=>p.id===id);if(!r){$('cm').textContent='Vælg først et sted.';return}
+ if(Date.now()-sent<3e4){$('cm').textContent='Vent lidt, før du sender igen.';return}
+ $('cm').textContent='Sender …';
+ try{const q=await fetch(CH,{method:'POST',body:JSON.stringify({v:1,f:el()?'charging':'fuel',s:id,k}),signal:AbortSignal.timeout(12000)});if(!q.ok)throw 0;sent=Date.now();$('cm').textContent=`Tak! Sendt: ${title(r)}, ${K[k]}.`;setTimeout(hear,900)}
+ catch(e){$('cm').textContent='Beskeden blev ikke sendt. Prøv igen om lidt.'}
+}
+$('ck').innerHTML=Object.entries(K).map(([k,t])=>`<button type="button" data-k="${k}">${t}</button>`).join('');
+$('ck').addEventListener('click',e=>{const k=e.target.dataset.k;if(k)say(k)});$('cf').addEventListener('submit',e=>e.preventDefault());
+const mt=o=>{$('menu').hidden=!o;$('mb').setAttribute('aria-expanded',o)};
+$('mb').addEventListener('click',e=>{e.stopPropagation();mt($('menu').hidden)});document.addEventListener('click',()=>mt(false));
 $('view').addEventListener('click',()=>{if(!vis||!map?._loaded)return;const r=vis,p=mine(r.id+S.fuel)||price(r),q=pos(),B=map.getBounds();
  if(!B.contains([r.lat,r.lon]))map.fitBounds([[r.lat,r.lon],[map.getCenter().lat,map.getCenter().lng]],{padding:[60,110],maxZoom:14,animate:false});
  L.popup().setLatLng([r.lat,r.lon]).setContent(`<b>${esc(title(r))}</b><br>${esc(street(r))}<br>${p?`<b>${da(p)} kr. pr. ${el()?'kWh':'liter'}</b><br>`:''}${da(km(q[0],q[1],r.lat,r.lon),1)} km fra ${S.from==='me'?'dig':S.from==='map'?'det valgte sted':S.from}<br><a class="b" href="${nav(r)}">Vis vej</a>`).openOn(map)});
@@ -303,10 +329,10 @@ $('rf').addEventListener('click',async()=>{
 });
 $('tP').addEventListener('click',()=>{tab(false);draw()});$('tG').addEventListener('click',()=>tab(true));tab(!!S.g);
 $('big').addEventListener('click',()=>full(!$('box').classList.contains('full')));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')full(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){full(false);mt(false)}});
 $('here').addEventListener('click',()=>{const c=map.getCenter();S.spot=[c.lat,c.lng];S.from='map';save();form();find()});
 $('map').addEventListener('click',e=>{const a=e.target.closest('[data-list]');if(!a)return;e.preventDefault();full(false);pick(a.dataset.list);$('l-'+a.dataset.list)?.scrollIntoView({block:'center'})});
-$('ol').addEventListener('click',e=>{const i=e.target.dataset.map,m=marks[i];if(!i)return;pick(i);if(S.g){google(top5.find(r=>r.id===i));$('box').scrollIntoView({block:'center'});return}if(!m)return;$('box').scrollIntoView({block:'center'});map.setView(m.getLatLng(),Math.max(map.getZoom(),14));m.openPopup()});$('again').addEventListener('click',find);
+$('ol').addEventListener('click',e=>{if(e.target.dataset.rep){$('cs').value=e.target.dataset.rep;$('cm').textContent='Tryk på det, der passer.';$('chat').scrollIntoView();return}const i=e.target.dataset.map,m=marks[i];if(!i)return;pick(i);if(S.g){google(top5.find(r=>r.id===i));$('box').scrollIntoView({block:'center'});return}if(!m)return;$('box').scrollIntoView({block:'center'});map.setView(m.getLatLng(),Math.max(map.getZoom(),14));m.openPopup()});$('again').addEventListener('click',find);
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('input',ev=>{
  const t=ev.target,e=el();
@@ -321,7 +347,7 @@ $('reset').addEventListener('click',()=>{S.own={};save();draw()});
 let ver='',chk=Date.now();
 async function fresh(){
  if(document.hidden)return;
- if(Date.now()-last>6e5)live();
+ hear();if(Date.now()-last>6e5)live();
  if(!el()&&PR&&Date.now()-prAt>9e5){const o=prAt;await exact();if(prAt!==o&&!$('ol').contains(document.activeElement)&&!$('box').classList.contains('full')){const x=await load('fuel',...pos());if(x&&!el()){places=tidy(x,false);draw()}}}
  try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(q.ok){const v=(await q.text()).trim();if(ver&&v!==ver&&!$('box').classList.contains('full')&&!$('ol').contains(document.activeElement))location.reload();ver=ver||v}}catch(e){}
 }
