@@ -59,7 +59,7 @@ section,main,#map,h2{scroll-margin-top:64px}details{margin-top:8px}summary{curso
 @media(max-width:620px){.top{grid-template-columns:minmax(0,1fr);gap:0}.top>div:first-child{padding-block:26px 6px}}
 </style></head><body>
 <div id="bar"><a href="#top">Bedste brændstof</a><button id="mb" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></div>
-<nav id="menu" aria-label="Menu" hidden><a href="#top">Billigst lige nu</a><a href="#valg">Vælg sted og brændstof</a><a href="#kort">Kort</a><a href="#lh">Alle priser</a><a href="#chat">Live chat</a><a href="#adv">Meld en advarsel</a><a href="#om">Om siden</a></nav>
+<nav id="menu" aria-label="Menu" hidden><a href="#top">Billigst lige nu</a><a href="#valg">Vælg sted og brændstof</a><a href="#kort">Kort</a><a href="#lh">Alle priser</a><a href="#chat">Live chat</a><a href="#adv">Anmeld et problem</a><a href="#om">Om siden</a></nav>
 <header class="hero" id="top"><div class="wrap top"><div><h1>Find den laveste pris nær dig</h1><button id="geo" type="button">Brug min placering</button></div>
 <div class="sign" aria-live="polite"><p class="best" id="crown" hidden><svg class="cr" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 16 1 4l6 5 5-8 5 8 6-5-1 12z"/></svg><span id="ct"></span></p><p class="num name" id="bName">Finder steder …</p><p id="bAddr"></p><span class="num price" id="bPrice">–</span><p id="bWhy"></p><a id="bGo" hidden>Vis vej</a></div></div></header>
 <section class="set" id="valg"><div class="wrap"><form id="f">
@@ -80,7 +80,7 @@ section,main,#map,h2{scroll-margin-top:64px}details{margin-top:8px}summary{curso
 <div id="log" role="log" aria-label="Beskeder" tabindex="0"></div>
 <form id="lf"><input id="lt" maxlength="200" autocomplete="off" aria-label="Skriv en besked" placeholder="Skriv en besked"><button type="submit">Send</button></form><p id="lm" aria-live="polite"></p>
 <p class="src">Alle kan læse med. Skriv ikke navne, telefonnumre eller andre private oplysninger. Links og grimt sprog bliver ikke vist. Beskeder forsvinder efter 12 timer.</p>
-<h2 id="adv">Meld en advarsel</h2>
+<h2 id="adv">Anmeld et problem</h2>
 <form id="cf"><label>Hvor?<select id="cs"></select></label><fieldset><legend>Hvad sker der?</legend><div id="ck"></div></fieldset></form>
 <p id="cm" aria-live="polite"></p>
 <ul id="feed"></ul>
@@ -199,7 +199,7 @@ function draw(){
  {const c=$('cs'),v=c.value;c.innerHTML=[...places].sort((x,y)=>km(a,b,x.lat,x.lon)-km(a,b,y.lat,y.lon)).slice(0,60).map(p=>`<option value="${esc(p.id)}">${esc(title(p))}${p.ad?' – '+esc(p.ad.replace(/^Ca\. /,'').split(',')[0]):''}</option>`).join('');if(v)c.value=v;if(!c.value)c.selectedIndex=0}setTimeout(warn);
  $('bPrice').innerHTML=w&&w.p?`${da(w.p)} <small>${UP}</small>`:'–';
  $('bWhy').textContent=w&&w.p?`${far(w)}. Du kører ${da(2*w.d,1)} km frem og tilbage.`:w?'Skriv en pris nedenfor for at sammenligne.':rare?'Vælg en større afstand, for eksempel Hele Danmark.':'';
- $('ol').innerHTML=rows.map((r,i)=>`<li id="l-${esc(r.id)}"><div class="i"><div class="hd"><p class="num n"><span class="nr">${i+1}</span>${esc(title(r))}${i<3&&r.p&&top?CR(i):''}</p><p class="num kr">${r.p?`${da(r.p)} <small>${UP}</small>`:'Ingen pris'}</p></div><p class="where">${esc(far(r))}${e?' · '+(r.k==='l'?'Lynlader':r.k==='n'?'Normal lader':'Ladetype ukendt'):''}</p><p>Du kører ${da(2*r.d,1)} km frem og tilbage${r.p?` (${da(2*r.d/E,1)} ${u}, ${Math.round(2*r.d/E*(e?r.p:base||r.p))} kr.)`:''}</p><p class="bt"><a class="go" href="${nav(r)}">Vis vej</a><button type="button" data-map="${esc(r.id)}">Se på kort</button><button type="button" data-rep="${esc(r.id)}">Meld</button></p>${food(r)}${more(r,`<p>${esc(street(r))}</p>${r.p?`<p>I alt ${Math.round(r.t)} kr. for ${String(A).replace('.',',')} ${u}${S.pass?'':' og køreturen'}</p><p>${e?'Vejledende pris':r.own?'Din egen pris':r.q?'Stationens egen pris':'Gennemsnit for kæden. Prisen kan være anderledes på stationen.'}</p>`:''}`,`<p class="fix"><label>Forkert pris? Skriv den rigtige (${UP}). Den gemmes kun hos dig i 24 timer.<input id="p-${esc(r.id)}" data-id="${esc(r.id)}" type="number" step="0.01" min="0.1" max="50" inputmode="decimal" placeholder="Skriv pris" value="${r.p?kr(r.p):''}"></label></p>`)}</div></li>`).join('');
+ $('ol').innerHTML=rows.map((r,i)=>`<li id="l-${esc(r.id)}"><div class="i"><div class="hd"><p class="num n"><span class="nr">${i+1}</span>${esc(title(r))}${i<3&&r.p&&top?CR(i):''}</p><p class="num kr">${r.p?`${da(r.p)} <small>${UP}</small>`:'Ingen pris'}</p></div><p class="where">${esc(far(r))}${e?' · '+(r.k==='l'?'Lynlader':r.k==='n'?'Normal lader':'Ladetype ukendt'):''}</p><p>Du kører ${da(2*r.d,1)} km frem og tilbage${r.p?` (${da(2*r.d/E,1)} ${u}, ${Math.round(2*r.d/E*(e?r.p:base||r.p))} kr.)`:''}</p><p class="bt"><a class="go" href="${nav(r)}">Vis vej</a><button type="button" data-map="${esc(r.id)}">Se på kort</button><button type="button" data-rep="${esc(r.id)}">Anmeld</button></p>${food(r)}${more(r,`<p>${esc(street(r))}</p>${r.p?`<p>I alt ${Math.round(r.t)} kr. for ${String(A).replace('.',',')} ${u}${S.pass?'':' og køreturen'}</p><p>${e?'Vejledende pris':r.own?'Din egen pris':r.q?'Stationens egen pris':'Gennemsnit for kæden. Prisen kan være anderledes på stationen.'}</p>`:''}`,`<p class="fix"><label>Forkert pris? Skriv den rigtige (${UP}). Den gemmes kun hos dig i 24 timer.<input id="p-${esc(r.id)}" data-id="${esc(r.id)}" type="number" step="0.01" min="0.1" max="50" inputmode="decimal" placeholder="Skriv pris" value="${r.p?kr(r.p):''}"></label></p>`)}</div></li>`).join('');
 }
 // Grov sortering, så steder i Sverige og Tyskland ikke kommer med
 const dk=(a,o)=>!((a>55.28&&o>12.685&&o<14.6)||(a>56.13&&o>12.4)||a<54.55||(o<9.9&&a<(o<9.2?54.895:54.805)));
@@ -338,10 +338,10 @@ async function show_(){
    const k=d.s+'|'+d.k,o=out.get(k);out.delete(k);out.set(k,{r,k:d.k,t:m.time,n:(o?.n||0)+1})}
   feed=[...out.values()].reverse();
  }catch(e){return}
- const[a,b]=pos();$('feed').innerHTML=feed.length?feed.slice(0,30).map(x=>`<li><b>${esc(title(x.r))}</b><span class="tag ${x.k}">${K[x.k]}</span><span>kl. ${clock(x.t)}, ${da(km(a,b,x.r.lat,x.r.lon),1)} km væk${x.n>1?`, meldt ${x.n} gange`:''}</span></li>`).join(''):'<li>Ingen advarsler de sidste 12 timer.</li>';
+ const[a,b]=pos();$('feed').innerHTML=feed.length?feed.slice(0,30).map(x=>`<li><b>${esc(title(x.r))}</b><span class="tag ${x.k}">${K[x.k]}</span><span>kl. ${clock(x.t)}, ${da(km(a,b,x.r.lat,x.r.lon),1)} km væk${x.n>1?`, anmeldt ${x.n} gange`:''}</span></li>`).join(''):'<li>Ingen advarsler de sidste 12 timer.</li>';
  warn();
 }
-function warn(){document.querySelectorAll('.wn').forEach(x=>x.remove());for(const x of feed)if(x.k!=='ok'){const l=$('l-'+x.r.id)?.querySelector('.hd');if(l)l.insertAdjacentHTML('afterend',`<p class="wn">Advarsel: ${K[x.k]}, meldt kl. ${clock(x.t)}. Ikke bekræftet.</p>`)}}
+function warn(){document.querySelectorAll('.wn').forEach(x=>x.remove());for(const x of feed)if(x.k!=='ok'){const l=$('l-'+x.r.id)?.querySelector('.hd');if(l)l.insertAdjacentHTML('afterend',`<p class="wn">Advarsel: ${K[x.k]}, anmeldt kl. ${clock(x.t)}. Ikke bekræftet.</p>`)}}
 async function say(k){
  const id=$('cs').value,r=places.find(p=>p.id===id);if(!r){$('cm').textContent='Vælg først et sted.';return}
  if(Date.now()-sent<3e4){$('cm').textContent='Vent lidt, før du sender igen.';return}
