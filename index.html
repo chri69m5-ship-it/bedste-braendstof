@@ -53,13 +53,13 @@ li details{margin:0}li details p{margin:4px 0 8px}li summary{border-top:1px soli
 #menu{position:fixed;top:52px;left:0;right:0;z-index:19;background:#003f49;padding:4px max(16px,4vw) 14px;box-shadow:0 12px 24px #0006}#menu a{display:block;color:#fff;text-decoration:none;font-weight:600;font-size:18px;padding:13px 0;border-top:1px solid #ffffff2b}
 section,main,#map,h2{scroll-margin-top:64px}details{margin-top:8px}summary{cursor:pointer;font-weight:600;padding:10px 0}details ul{margin:0 0 6px;padding-left:20px;list-style:disc}#ol details li{display:list-item;padding:2px 0;border:0}
 .set details{grid-column:1/-1;margin:0}.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px}.src{opacity:.85}.tl{font-weight:600}.sort{display:grid;gap:4px;font-weight:600;font-size:15px;max-width:320px;margin:14px 0}.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:6px}.kr{font-size:27px}.kr small{font-size:17px}.bt{display:flex;gap:8px;margin:12px 0}.bt .go,.bt button{margin:0!important}details input{max-width:160px}.trip{margin-top:10px}.drive{margin-top:8px;background:var(--soft);border-radius:6px;padding:10px 12px}.where{font-weight:600}li a.go,.sign a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;border-radius:6px;padding:0 18px;margin-top:8px;background:#00535f;color:#fff}.sign a{background:#08272c;margin-top:12px}
-.chat{padding-block:0 48px}.chat p{margin-top:10px;max-width:65ch}#cf{display:grid;gap:14px;margin-top:14px}#cf label,#cf legend{font-weight:600;font-size:15px}#cf fieldset{border:0;padding:0;margin:0}#ck{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}#ck button{width:auto;padding-inline:14px}#cm{font-weight:600;min-height:1.5em}#feed{list-style:none;padding:0;margin:10px 0}#feed li{background:var(--soft);border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.tag{background:#b3261e;color:#fff;border-radius:6px;padding:1px 9px;font-weight:600;font-size:15px}.tag.ok{background:#1d6b3a}.wn{background:#b3261e;color:#fff;font-weight:600;border-radius:6px;padding:8px 12px;margin:4px 0 8px!important}.chat a{color:inherit}
+.chat{padding-block:0 48px}.chat p{margin-top:10px;max-width:65ch}#log{height:340px;overflow-y:auto;overscroll-behavior:contain;background:var(--soft);border-radius:10px;padding:12px;margin:10px 0;display:flex;flex-direction:column;gap:8px}#log>div{max-width:85%;background:var(--bg);border-radius:12px;padding:8px 12px;align-self:flex-start;overflow-wrap:anywhere}#log>div.my{align-self:flex-end;background:#00535f;color:#fff}#log small{display:flex;gap:10px;align-items:center;font-size:13px;opacity:.85}#log small button{width:auto;min-height:0;padding:2px 0;border:0;background:none;color:inherit;font-size:13px;text-decoration:underline}#log .no{align-self:center;background:none;margin:auto}#lf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#lf button{background:#00535f;color:#fff;border:0;padding-inline:22px}#lm{font-weight:600;min-height:1.5em}#adv{margin-top:36px}#cf{display:grid;gap:14px;margin-top:14px}#cf label,#cf legend{font-weight:600;font-size:15px}#cf fieldset{border:0;padding:0;margin:0}#ck{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}#ck button{width:auto;padding-inline:14px}#cm{font-weight:600;min-height:1.5em}#feed{list-style:none;padding:0;margin:10px 0}#feed li{background:var(--soft);border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.tag{background:#b3261e;color:#fff;border-radius:6px;padding:1px 9px;font-weight:600;font-size:15px}.tag.ok{background:#1d6b3a}.wn{background:#b3261e;color:#fff;font-weight:600;border-radius:6px;padding:8px 12px;margin:4px 0 8px!important}.chat a{color:inherit}
 .foot{background:var(--petrol);color:#fff;padding-block:40px}.foot p{max-width:68ch;margin-top:12px}.foot a{color:var(--sun)}
 @media(max-width:700px){.set form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.top{grid-template-columns:minmax(0,1fr);gap:0}.top>div:first-child{padding-block:26px 6px}}
 </style></head><body>
 <div id="bar"><a href="#top">Bedste brændstof</a><button id="mb" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></div>
-<nav id="menu" aria-label="Menu" hidden><a href="#top">Billigst lige nu</a><a href="#valg">Vælg sted og brændstof</a><a href="#kort">Kort</a><a href="#lh">Alle priser</a><a href="#chat">Chat og advarsler</a><a href="#om">Om siden</a></nav>
+<nav id="menu" aria-label="Menu" hidden><a href="#top">Billigst lige nu</a><a href="#valg">Vælg sted og brændstof</a><a href="#kort">Kort</a><a href="#lh">Alle priser</a><a href="#chat">Live chat</a><a href="#adv">Meld en advarsel</a><a href="#om">Om siden</a></nav>
 <header class="hero" id="top"><div class="wrap top"><div><h1>Find den laveste pris nær dig</h1><button id="geo" type="button">Brug min placering</button></div>
 <div class="sign" aria-live="polite"><p class="best" id="crown" hidden><svg class="cr" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 16 1 4l6 5 5-8 5 8 6-5-1 12z"/></svg><span id="ct"></span></p><p class="num name" id="bName">Finder steder …</p><p id="bAddr"></p><span class="num price" id="bPrice">–</span><p id="bWhy"></p><a id="bGo" hidden>Vis vej</a></div></div></header>
 <section class="set" id="valg"><div class="wrap"><form id="f">
@@ -76,18 +76,22 @@ section,main,#map,h2{scroll-margin-top:64px}details{margin-top:8px}summary{curso
 <div id="box"><iframe id="g" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe><div id="map" role="region" aria-label="Kort over steder"></div><button id="rf" type="button" aria-label="Opdater kort og priser" title="Opdater"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 3v5h-5"/></svg></button><button id="mig" type="button" aria-label="Vis min placering" title="Min placering"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="view" type="button" aria-live="polite" hidden></button><button id="here" type="button" hidden>Søg i dette område</button><button id="dk" type="button">Hele Danmark</button><button id="big" type="button">Stort kort</button></div>
 <h2 id="lh">Laveste pris først</h2><label class="sort">Sortér efter<select id="sort"><option value="p">Laveste pris</option><option value="t">Billigst med køretur</option><option value="d">Nærmest</option></select></label>
 <p id="stat" aria-live="polite"></p><p id="stat2"></p><button id="again" type="button" hidden>Prøv igen</button><ol id="ol"></ol><button id="more" type="button">Vis flere</button><button id="reset" type="button" hidden>Slet mine egne priser</button></main>
-<section class="wrap chat"><h2 id="chat">Chat og advarsler</h2>
+<section class="wrap chat"><h2 id="chat">Live chat</h2><p id="live" class="src">Forbinder …</p>
+<div id="log" role="log" aria-label="Beskeder" tabindex="0"></div>
+<form id="lf"><input id="lt" maxlength="200" autocomplete="off" aria-label="Skriv en besked" placeholder="Skriv en besked"><button type="submit">Send</button></form><p id="lm" aria-live="polite"></p>
+<p class="src">Alle kan læse med. Skriv ikke navne, telefonnumre eller andre private oplysninger. Links og grimt sprog bliver ikke vist. Beskeder forsvinder efter 12 timer.</p>
+<h2 id="adv">Meld en advarsel</h2>
 <form id="cf"><label>Hvor?<select id="cs"></select></label><fieldset><legend>Hvad sker der?</legend><div id="ck"></div></fieldset></form>
 <p id="cm" aria-live="polite"></p>
 <ul id="feed"></ul>
-<p class="src">Ingen login. Beskeder er ikke bekræftet og forsvinder efter 12 timer. Er det en nødsituation, så ring <a href="tel:112">112</a>.</p></section>
+<p class="src">Advarsler er ikke bekræftet. Er det en nødsituation, så ring <a href="tel:112">112</a>.</p></section>
 <footer class="foot"><div class="wrap"><h2 id="om">Om siden</h2><p>Priserne kommer fra kæderne selv og BenzinSignal. Elpriser er vejledende. Tjek altid prisen på stationen.</p><details><summary>Kilder, priser og privatliv</summary>
 <p>OK, Shell og OIL!: Prisen på hver enkelt station hentes hver time fra kædernes egne offentlige prislister. Andre kæder: Vi viser kædens gennemsnitlige listepris fra <a href="https://benzinsignal.dk/data">BenzinSignal</a>, så stationen kan have en anden pris. Rabatter med app og kort er ikke med.</p>
 <p>El: Priserne er vejledende priser uden abonnement, slået op den 31. december 2026. De opdateres ikke automatisk, og de kan ændre sig fra time til time. Tjek altid prisen i operatørens app eller på laderen.</p>
 <p>Steder kommer fra <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-bidragydere</a>. Nogle kan mangle eller være lukket.</p>
 <p>Afstande er skøn: luftlinje plus 30 %. Retningen er i luftlinje, og køreturen regnes frem og tilbage. Ved fjorde og øer kan turen være meget længere.</p>
 <p>Din placering: Siden bruger den kun, når du trykker på knappen, og listen over steder findes på din egen telefon. Kortet hentes fra OpenStreetMap, som derfor kan se, hvilket område du kigger på. Hvis vores liste ikke kan hentes, sendes din placering afrundet til cirka 1 km til søgetjenesten Overpass. Vi gemmer ikke din placering på en server.</p>
-<p>Chat og advarsler går gennem tjenesten ntfy.sh, som modtager din IP-adresse, når du bruger siden. Beskederne er faste valg uden fri tekst og slettes efter 12 timer.</p>
+<p>Chat og advarsler går gennem tjenesten ntfy.sh, som modtager din IP-adresse, når du bruger siden. Beskeder er offentlige, vises under et tilfældigt navn og slettes efter 12 timer.</p>
 <p>Google Maps hentes først, når du selv vælger det. Så modtager Google din IP-adresse og stedet, du ser på, og kan sætte cookies. Dit valg huskes, indtil du skifter tilbage.</p>
 <p>Oplysninger om butik, bilvask og åbningstid kommer fra OpenStreetMap og kan være forældede.</p>
 <p>Adresser med "Ca." er den nærmeste adresse i kortdata. Listen over steder opdateres hver uge.</p></details></div></footer>
@@ -293,16 +297,47 @@ $('mig').addEventListener('click',()=>{if(S.g)tab(false);if(me&&S.from==='me'&&m
 const K={closed:'Lukket',empty:'Udsolgt',pump:'Stander virker ikke',queue:'Lang kø',price:'Forkert pris',pay:'Betaling virker ikke',ok:'Alt virker'},CH='https://ntfy.sh/bedste-braendstof-dk-7f3q9x';
 let feed=[],sent=0;const clock=t=>new Date(t*1000).toLocaleString('da-DK',{timeZone:'Europe/Copenhagen',hour:'2-digit',minute:'2-digit'});
 async function book(f){const k=f==='charging'?'charging_station':'fuel';if(!DB[f])try{DB[f]=await(await fetch(`data/${f}.json`)).json()}catch(e){return[]}if(f==='fuel')await exact();return ALL[f]??=tidy((f==='charging'?DB[f]:mix()).map(o=>({...o,tags:{...o.tags,amenity:k}})),f==='charging')}
+const RAW=new Map();let ES,BL=[],hid=[],dirty,bad_=0;try{hid=JSON.parse(localStorage.getItem('skjult')||'[]')}catch(e){}
+if(!S.nick){S.nick='Bilist '+(1000+Math.floor(Math.random()*9000));save()}
+// Filteret bruges både før afsendelse og ved visning, så beskeder uden om siden også stoppes
+const UGLY=/(^|[^\p{L}])(fuck\p{L}*|bitch\p{L}*|luder\p{L}*|kælling\p{L}*|fisse\p{L}*|kusse\p{L}*|røvhul\p{L}*|pik|pikke|nazi\p{L}*|perker\p{L}*|neger\p{L}*|nigg\p{L}*|svans\p{L}*|bøsserøv\p{L}*|spasser\p{L}*|mongol|porno\p{L}*|voldt\p{L}*|dræb\p{L}*|ihjel|selvmord\p{L}*|cunt\p{L}*|whore\p{L}*|rape\p{L}*|kill)(?=$|[^\p{L}])/iu;
+const why=t=>/https?:|www\.|\b[\w-]+\.(dk|com|net|org|io|me|ru|xyz|info|app|gg|link|site)\b/i.test(t)?'Links er ikke tilladt.':/\S+@\S+/.test(t)||t.replace(/[\s.\-()+]/g,'').match(/\d{8,}/)?'Skriv ikke telefonnumre, mail eller andre private oplysninger.':UGLY.test(t.normalize('NFKC'))?'Hold en god tone. Beskeden blev ikke sendt.':'';
+const take=l=>{let m;try{m=JSON.parse(l)}catch(e){return}if(m.event!=='message'||!m.id||RAW.has(m.id))return;RAW.set(m.id,m);clearTimeout(dirty);dirty=setTimeout(show_,120)};
+function tune(){
+ if(document.hidden){ES?.close();ES=null;return}if(ES||!self.EventSource)return;
+ ES=new EventSource(CH+'/sse?since=12h');ES.onopen=()=>{$('live').textContent='Live. Du hedder '+S.nick+'.'};ES.onmessage=e=>take(e.data);ES.onerror=()=>{$('live').textContent='Forbindelsen er væk. Prøver igen …';if(ES?.readyState===2)ES=null};
+}
+function talk(){
+ const L=$('log'),end=L.scrollHeight-L.scrollTop-L.clientHeight<60,now=Date.now()/1e3,x=[];
+ for(const m of RAW.values()){if(now-m.time>43200||BL.includes(m.id)||hid.includes(m.id))continue;let d;try{d=JSON.parse(m.message)}catch(e){continue}
+  if(d?.v!==2||typeof d.t!=='string'||!/^Bilist \d{4}$/.test(d.n||''))continue;const t=d.t.replace(/\s+/g,' ').trim();if(!t||t.length>200||why(t))continue;x.push({id:m.id,time:m.time,n:d.n,t})}
+ x.sort((a,b)=>a.time-b.time);
+ L.innerHTML=x.length?x.slice(-150).map(m=>`<div class="${m.n===S.nick?'my':''}"><small>${m.n===S.nick?'Dig':esc(m.n)}, kl. ${clock(m.time)}<button type="button" data-hide="${esc(m.id)}">Skjul</button></small>${esc(m.t)}</div>`).join(''):'<div class="no">Ingen beskeder endnu. Skriv den første.</div>';if(end)L.scrollTop=L.scrollHeight;
+}
+$('log').addEventListener('click',e=>{const i=e.target.dataset.hide;if(!i)return;hid=[...hid,i].slice(-300);try{localStorage.setItem('skjult',JSON.stringify(hid))}catch(x){}talk()});
+$('lf').addEventListener('submit',async e=>{
+ e.preventDefault();const t=$('lt').value.replace(/\s+/g,' ').trim(),M=$('lm');if(!t)return;const w=why(t);if(w){M.textContent=w;return}
+ if(Date.now()-bad_<5e3){M.textContent='Vent et øjeblik, før du skriver igen.';return}M.textContent='Sender …';
+ try{const q=await fetch(CH,{method:'POST',body:JSON.stringify({v:2,n:S.nick,t}),signal:AbortSignal.timeout(12000)});if(!q.ok)throw 0;bad_=Date.now();$('lt').value='';M.textContent='';take(await q.text());$('log').scrollTop=1e9}
+ catch(x){M.textContent='Beskeden blev ikke sendt. Prøv igen om lidt.'}
+});
+document.addEventListener('visibilitychange',tune);
 async function hear(){
+ tune();try{const b=await fetch('blokeret.json?'+Math.floor(Date.now()/6e4));if(b.ok)BL=await b.json()}catch(e){}
+ try{const q=await fetch(CH+'/json?poll=1&since=12h',{signal:AbortSignal.timeout(10000)});if(!q.ok)throw 0;for(const l of(await q.text()).split('\n').slice(-1500))take(l);await show_()}
+ catch(e){if(!RAW.size){$('feed').innerHTML='<li>Beskederne kunne ikke hentes lige nu.</li>';$('live').textContent='Chatten kunne ikke hentes lige nu.'}}
+}
+async function show_(){
+ talk();
  try{
-  const q=await fetch(CH+'/json?poll=1&since=12h',{signal:AbortSignal.timeout(10000)});if(!q.ok)throw 0;const out=new Map(),B={};
-  for(const l of(await q.text()).split('\n').slice(-400)){let m,d;try{m=JSON.parse(l);if(m.event!=='message')continue;d=JSON.parse(m.message)}catch(e){continue}
+  const out=new Map(),B={};
+  for(const m of[...RAW.values()].sort((a,b)=>a.time-b.time)){let d;if(Date.now()/1e3-m.time>43200||BL.includes(m.id))continue;try{d=JSON.parse(m.message)}catch(e){continue}
    if(d?.v!==1||!Object.hasOwn(K,d.k)||typeof d.s!=='string'||!/^(fuel|charging)$/.test(d.f))continue;
    const r=(B[d.f]??=await book(d.f)).find(r=>r.id===d.s);if(!r)continue;
    if(d.k==='ok')for(const k of out.keys())if(k.startsWith(d.s+'|'))out.delete(k);
    const k=d.s+'|'+d.k,o=out.get(k);out.delete(k);out.set(k,{r,k:d.k,t:m.time,n:(o?.n||0)+1})}
   feed=[...out.values()].reverse();
- }catch(e){if(!feed.length)$('feed').innerHTML='<li>Beskederne kunne ikke hentes lige nu.</li>';return}
+ }catch(e){return}
  const[a,b]=pos();$('feed').innerHTML=feed.length?feed.slice(0,30).map(x=>`<li><b>${esc(title(x.r))}</b><span class="tag ${x.k}">${K[x.k]}</span><span>kl. ${clock(x.t)}, ${da(km(a,b,x.r.lat,x.r.lon),1)} km væk${x.n>1?`, meldt ${x.n} gange`:''}</span></li>`).join(''):'<li>Ingen advarsler de sidste 12 timer.</li>';
  warn();
 }
@@ -332,7 +367,7 @@ $('big').addEventListener('click',()=>full(!$('box').classList.contains('full'))
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){full(false);mt(false)}});
 $('here').addEventListener('click',()=>{const c=map.getCenter();S.spot=[c.lat,c.lng];S.from='map';save();form();find()});
 $('map').addEventListener('click',e=>{const a=e.target.closest('[data-list]');if(!a)return;e.preventDefault();full(false);pick(a.dataset.list);$('l-'+a.dataset.list)?.scrollIntoView({block:'center'})});
-$('ol').addEventListener('click',e=>{if(e.target.dataset.rep){$('cs').value=e.target.dataset.rep;$('cm').textContent='Tryk på det, der passer.';$('chat').scrollIntoView();return}const i=e.target.dataset.map,m=marks[i];if(!i)return;pick(i);if(S.g){google(top5.find(r=>r.id===i));$('box').scrollIntoView({block:'center'});return}if(!m)return;$('box').scrollIntoView({block:'center'});map.setView(m.getLatLng(),Math.max(map.getZoom(),14));m.openPopup()});$('again').addEventListener('click',find);
+$('ol').addEventListener('click',e=>{if(e.target.dataset.rep){$('cs').value=e.target.dataset.rep;$('cm').textContent='Tryk på det, der passer.';$('adv').scrollIntoView();return}const i=e.target.dataset.map,m=marks[i];if(!i)return;pick(i);if(S.g){google(top5.find(r=>r.id===i));$('box').scrollIntoView({block:'center'});return}if(!m)return;$('box').scrollIntoView({block:'center'});map.setView(m.getLatLng(),Math.max(map.getZoom(),14));m.openPopup()});$('again').addEventListener('click',find);
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('input',ev=>{
  const t=ev.target,e=el();
