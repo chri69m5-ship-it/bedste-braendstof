@@ -1,10 +1,13 @@
 name: Hent priser
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
   push:
     paths: ['scripts/hent-priser.mjs', '.github/workflows/priser.yml']
 permissions:
   contents: write
+concurrency: priser
 jobs:
   hent:
     runs-on: ubuntu-latest
@@ -12,3 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node scripts/hent-priser.mjs
+      # Gemmes på sin egen gren uden historik, så projektet ikke vokser
+      - run: |
+          cd ud
+          git init -q -b priser
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add priser.json
+          git commit -qm "Priser"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" priser

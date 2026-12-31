@@ -5,14 +5,14 @@ const H=['https://overpass-api.de/api/interpreter','https://overpass.private.cof
 const wait=s=>new Promise(r=>setTimeout(r,s*1000));
 async function ask(body){
   const q=`[out:json][timeout:170];area(3600050046)->.d;${body}out center;`;
-  for(let i=0;i<9;i++){
+  for(let i=0;i<15;i++){
     const h=H[i%3];
     try{
       const r=await fetch(h,{method:'POST',body:new URLSearchParams({data:q}),headers:{'User-Agent':'bedste-braendstof (github.com/chri69m5-ship-it/bedste-braendstof)'},signal:AbortSignal.timeout(180000)});
       const t=await r.text();if(!r.ok)throw Error(r.status);
       const j=JSON.parse(t);if(j.remark||!j.elements.length)throw Error(j.remark||'tom');
       console.log(h,j.elements.length);return j.elements;
-    }catch(e){console.log(h,String(e));await wait(20)}
+    }catch(e){console.log(h,String(e));await wait(45)}
   }
   throw Error('Ingen server svarede');
 }
