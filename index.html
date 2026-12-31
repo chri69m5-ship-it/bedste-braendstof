@@ -51,11 +51,12 @@ li button{width:auto;margin:8px 0 0 8px;padding-inline:14px}
 .c1{--k:#f5b301}.c2{--k:#cdd5da}.c3{--k:#c9793a}.cr{height:20px;width:27px;margin-left:8px;fill:var(--k,#f5b301);stroke:#08272c;stroke-width:1.2;stroke-linejoin:round;vertical-align:-1px}.pin .cr{margin:0;height:14px;width:19px;vertical-align:-2px}.best{display:flex;align-items:center;gap:8px;margin-bottom:8px}.best .cr{margin:0;height:28px;width:37px;fill:#fff3b8}
 li details{border:1px solid var(--line);border-radius:6px;padding:0 12px}li details[open]{padding-bottom:12px}#menu{position:sticky;top:0;z-index:20;background:#003f49;display:flex;overflow-x:auto}#menu a{flex:1 0 auto;text-align:center;color:#fff;text-decoration:none;font-weight:600;padding:12px 14px}section,main,#map,h2{scroll-margin-top:56px}details{margin-top:8px}summary{cursor:pointer;font-weight:600;padding:10px 0}details ul{margin:0 0 6px;padding-left:20px;list-style:disc}#ol details li{display:list-item;padding:2px 0;border:0}
 .set details{grid-column:1/-1;margin:0}.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px}.src{opacity:.85}.tl{font-weight:600}.sort{display:grid;gap:4px;font-weight:600;font-size:15px;max-width:320px;margin:14px 0}.kr{font-size:30px;margin-top:10px}.kr small{font-size:19px}.kr+p{font-size:15px}details input{max-width:160px}.trip{margin-top:10px}.drive{margin-top:8px;background:var(--soft);border-radius:6px;padding:10px 12px}.where{font-weight:600}li a.go,.sign a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;border-radius:6px;padding:0 18px;margin-top:8px;background:#00535f;color:#fff}.sign a{background:#08272c;margin-top:12px}
+.chat{padding-block:0 48px}.chat p{margin-top:10px;max-width:65ch}#chatb{background:#00535f;color:#fff;border:0;max-width:320px;margin-top:14px}.chat a{color:inherit}
 .foot{background:var(--petrol);color:#fff;padding-block:40px}.foot p{max-width:68ch;margin-top:12px}.foot a{color:var(--sun)}
 @media(max-width:700px){.set form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.top{grid-template-columns:minmax(0,1fr);gap:0}.top>div:first-child{padding-block:26px 6px}}
 </style></head><body>
-<nav id="menu" aria-label="Menu"><a href="#top">Billigst</a><a href="#valg">Vælg</a><a href="#kort">Kort</a><a href="#lh">Priser</a><a href="#om">Om</a></nav>
+<nav id="menu" aria-label="Menu"><a href="#top">Billigst</a><a href="#valg">Vælg</a><a href="#kort">Kort</a><a href="#lh">Priser</a><a href="#chat">Chat</a><a href="#om">Om</a></nav>
 <header class="hero" id="top"><div class="wrap top"><div><h1>Bedste brændstof</h1><p>Se, hvor det er billigst at tanke eller lade nær dig.</p><button id="geo" type="button">Brug min placering</button></div>
 <div class="sign" aria-live="polite"><p class="best" id="crown" hidden><svg class="cr" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 16 1 4l6 5 5-8 5 8 6-5-1 12z"/></svg><span id="ct"></span></p><p class="num name" id="bName">Finder steder …</p><p id="bAddr"></p><span class="num price" id="bPrice">–</span><p id="bWhy"></p><a id="bGo" hidden>Vis vej</a></div></div></header>
 <section class="set" id="valg"><div class="wrap"><form id="f">
@@ -73,12 +74,17 @@ li details{border:1px solid var(--line);border-radius:6px;padding:0 12px}li deta
 <div id="box"><iframe id="g" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe><div id="map" role="region" aria-label="Kort over steder"></div><button id="rf" type="button" aria-label="Opdater kort og priser" title="Opdater"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 3v5h-5"/></svg></button><button id="mig" type="button" aria-label="Vis min placering" title="Min placering"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="view" type="button" aria-live="polite" hidden></button><button id="here" type="button" hidden>Søg i dette område</button><button id="dk" type="button">Hele Danmark</button><button id="big" type="button">Stort kort</button></div>
 <h2 id="lh">Laveste pris først</h2><label class="sort">Sortér efter<select id="sort"><option value="p">Laveste pris</option><option value="t">Billigst med køretur</option><option value="d">Nærmest</option></select></label>
 <p id="stat" aria-live="polite"></p><p id="stat2"></p><button id="again" type="button" hidden>Prøv igen</button><ol id="ol"></ol><button id="more" type="button">Vis flere</button><button id="reset" type="button">Nulstil priser</button></main>
+<section class="wrap chat"><h2 id="chat">Chat</h2><p>Advar andre om lukkede stationer, defekte standere, kø eller forkerte priser. Skriv, hvilken station og by det gælder.</p>
+<p><b>Er det en nødsituation, så ring <a href="tel:112">112</a>.</b></p>
+<button id="chatb" type="button">Åbn chatten</button><p id="chatn">Alle kan læse med. Du skal bruge en gratis GitHub-konto for at skrive. Beskeder er offentlige, så skriv ikke private oplysninger.</p><div class="giscus"></div>
+<p><a href="https://github.com/chri69m5-ship-it/bedste-braendstof/discussions/2">Åbn chatten på GitHub</a></p></section>
 <footer class="foot"><div class="wrap"><h2 id="om">Om siden</h2>
 <p>OK, Shell og OIL!: Prisen på hver enkelt station hentes hver time fra kædernes egne offentlige prislister. Andre kæder: Vi viser kædens gennemsnitlige listepris fra <a href="https://benzinsignal.dk/data">BenzinSignal</a>, så stationen kan have en anden pris. Rabatter med app og kort er ikke med.</p>
 <p>El: Priserne er vejledende priser uden abonnement, slået op den 31. december 2026. De opdateres ikke automatisk, og de kan ændre sig fra time til time. Tjek altid prisen i operatørens app eller på laderen.</p>
 <p>Steder kommer fra <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-bidragydere</a>. Nogle kan mangle eller være lukket.</p>
 <p>Afstande er skøn: luftlinje plus 30 %. Retningen er i luftlinje, og køreturen regnes frem og tilbage. Ved fjorde og øer kan turen være meget længere.</p>
 <p>Din placering: Siden bruger den kun, når du trykker på knappen, og listen over steder findes på din egen telefon. Kortet hentes fra OpenStreetMap, som derfor kan se, hvilket område du kigger på. Hvis vores liste ikke kan hentes, sendes din placering afrundet til cirka 1 km til søgetjenesten Overpass. Vi gemmer ikke din placering på en server.</p>
+<p>Chatten hentes først, når du åbner den. Den kører på GitHub gennem tjenesten giscus, som så modtager din IP-adresse. Dine beskeder ligger på GitHub, hvor du selv kan slette dem.</p>
 <p>Google Maps hentes først, når du selv vælger det. Så modtager Google din IP-adresse og stedet, du ser på, og kan sætte cookies. Dit valg huskes, indtil du skifter tilbage.</p>
 <p>Oplysninger om butik, bilvask og åbningstid kommer fra OpenStreetMap og kan være forældede.</p>
 <p>Adresser med "Ca." er den nærmeste adresse i kortdata. Listen over steder opdateres hver uge.</p></div></footer>
@@ -279,6 +285,13 @@ function locate(){
 $('geo').addEventListener('click',locate);
 $('dk').addEventListener('click',()=>map?.fitBounds([[54.55,8.05],[57.76,15.2]]));$('more').addEventListener('click',()=>{show+=20;draw()});
 $('mig').addEventListener('click',()=>{if(S.g)tab(false);if(me&&S.from==='me'&&map?._loaded){map.closePopup();map.setView(me,13)}else{$('map').dataset.k='';locate()}});
+function chat(){
+ if($('gs'))return;S.chat=true;save();$('chatb').hidden=true;const x=document.createElement('script');x.id='gs';x.src='https://giscus.app/client.js';x.async=true;x.crossOrigin='anonymous';
+ const d={repo:'chri69m5-ship-it/bedste-braendstof',repoId:'R_kgDOWojZTg',category:'Announcements',categoryId:'DIC_kwDOWojZTs4DO0GL',mapping:'number',term:'2',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'top',theme:'preferred_color_scheme',lang:'da'};for(const k in d)x.dataset[k]=d[k];
+ x.onerror=()=>{$('chatn').textContent='Chatten kunne ikke hentes. Brug linket herunder.'};document.querySelector('.chat').append(x);
+}
+addEventListener('message',e=>{if(e.origin==='https://giscus.app'&&e.data?.giscus?.error)$('chatn').textContent='Chatten kunne ikke åbnes her. Brug linket herunder.'});
+$('chatb').addEventListener('click',chat);if(S.chat)chat();
 $('view').addEventListener('click',()=>{if(!vis||!map?._loaded)return;const r=vis,p=mine(r.id+S.fuel)||price(r),q=pos(),B=map.getBounds();
  if(!B.contains([r.lat,r.lon]))map.fitBounds([[r.lat,r.lon],[map.getCenter().lat,map.getCenter().lng]],{padding:[60,110],maxZoom:14,animate:false});
  L.popup().setLatLng([r.lat,r.lon]).setContent(`<b>${esc(title(r))}</b><br>${esc(street(r))}<br>${p?`<b>${da(p)} kr. pr. ${el()?'kWh':'liter'}</b><br>`:''}${da(km(q[0],q[1],r.lat,r.lon),1)} km fra ${S.from==='me'?'dig':S.from==='map'?'det valgte sted':S.from}<br><a class="b" href="${nav(r)}">Vis vej</a>`).openOn(map)});
