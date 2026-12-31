@@ -1,5 +1,6 @@
 // Henter alle tankstationer og ladestandere i Danmark fra OpenStreetMap (ODbL) og gemmer dem i data/
-import {writeFileSync} from 'node:fs';
+import {writeFileSync,mkdirSync} from 'node:fs';
+mkdirSync('data',{recursive:true});
 const H=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 const wait=s=>new Promise(r=>setTimeout(r,s*1000));
 async function ask(body){
